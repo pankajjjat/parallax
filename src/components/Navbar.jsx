@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Container } from './Ui.jsx'
+import { Container, BrandMark } from './Ui.jsx'
 
 const links = [
   { label: 'Services', href: '#services' },
@@ -56,9 +56,13 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between gap-6 md:h-20">
           <a
             href="#top"
-            className="font-display text-[1.65rem] font-semibold leading-none tracking-[-0.04em]"
+            aria-label="PARALLAX - home"
+            className="group flex items-center gap-2.5"
           >
-            parallax
+            <BrandMark className="h-6 w-6 text-ink transition-transform duration-300 group-hover:-rotate-6 md:h-7 md:w-7" />
+            <span className="font-display text-xl font-semibold uppercase leading-none tracking-[0.02em] md:text-2xl">
+              PARALLAX
+            </span>
           </a>
 
           <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">

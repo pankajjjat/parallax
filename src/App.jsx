@@ -43,7 +43,7 @@ function Hero() {
       <Container className="flex min-h-[calc(100svh-4rem)] flex-col justify-end pb-12 pt-28 text-cream md:min-h-[calc(100svh-5rem)] md:pb-16 md:pt-32">
         <Reveal>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-cream/75">
-            <span className="font-medium text-cream">parallax</span>
+            <span className="font-medium uppercase tracking-[0.12em] text-cream">PARALLAX</span>
             <span aria-hidden="true" className="h-px w-8 bg-cream/40" />
             <span>Strategy. Creativity. Momentum.</span>
           </p>

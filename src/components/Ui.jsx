@@ -29,6 +29,15 @@ export function H2({ id, className = '', children }) {
   )
 }
 
+export function BrandMark({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+      <rect x="2" y="8" width="13" height="13" rx="3.5" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="9" y="3" width="13" height="13" rx="3.5" className="fill-accent" />
+    </svg>
+  )
+}
+
 export function ArrowUpRight({ className = '' }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>

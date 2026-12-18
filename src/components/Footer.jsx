@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Container } from './Ui.jsx'
+import { Container, BrandMark } from './Ui.jsx'
 
 const explore = [
   { label: 'Home', href: '#top' },
@@ -92,8 +92,11 @@ export default function Footer() {
       <Container className="pb-8 pt-16 md:pt-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_0.6fr_0.6fr_1.1fr]">
           <div>
-            <a href="#top" className="font-display text-3xl font-semibold tracking-[-0.04em]">
-              parallax
+            <a href="#top" className="inline-flex items-center gap-3">
+              <BrandMark className="h-8 w-8 text-cream" />
+              <span className="font-display text-4xl font-semibold uppercase leading-none tracking-[0.02em]">
+                PARALLAX
+              </span>
             </a>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/60">
               parallax is a strategy-led marketing and brand growth studio helping businesses
