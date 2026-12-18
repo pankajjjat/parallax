@@ -38,7 +38,7 @@
     <header class="page-head">
       <div class="container">
         <h1>The plan.</h1>
-        <p class="lead">Traffic is not the goal. A loop that turns strangers into customers, and customers into advocates, is.</p>
+        <p class="lead">One loop turns strangers into customers, and customers into advocates.</p>
       </div>
     </header>
 
@@ -48,27 +48,42 @@
           <h2 id="loop-title">The growth loop</h2>
           <p class="section__note">Four stages, one system. Each stage feeds the next.</p>
         </div>
-        <figure class="funnel" aria-labelledby="loop-title">
-          <figcaption class="visually-hidden">The growth loop: attract, engage, convert, retain.</figcaption>
-          <ol class="funnel__stages">
-            <li class="funnel__stage funnel__stage--attract">
-              <span class="funnel__name">Attract</span>
-              <span class="funnel__channels">SEO, paid media, social, PR</span>
-            </li>
-            <li class="funnel__stage funnel__stage--engage">
-              <span class="funnel__name">Engage</span>
-              <span class="funnel__channels">Content, email, community</span>
-            </li>
-            <li class="funnel__stage funnel__stage--convert">
-              <span class="funnel__name">Convert</span>
-              <span class="funnel__channels">Landing pages, CRO, offers</span>
-            </li>
-            <li class="funnel__stage funnel__stage--retain">
-              <span class="funnel__name">Retain</span>
-              <span class="funnel__channels">Lifecycle, loyalty, CRM</span>
-            </li>
-          </ol>
-          <p class="funnel__note">Retention feeds the top: happy customers bring the next ones.</p>
+        <figure class="loop-figure" aria-labelledby="loop-title">
+          <svg class="loop" viewBox="0 0 640 460" role="img" aria-label="The growth loop: attract, engage, convert and retain, feeding back into attract.">
+            <defs>
+              <marker id="loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" class="loop__head"/>
+              </marker>
+            </defs>
+            <circle class="loop__ring" cx="320" cy="230" r="150"/>
+            <path class="loop__arrow" d="M 320 80 A 150 150 0 0 1 470 230" marker-end="url(#loop-arrow)"/>
+            <path class="loop__arrow" d="M 470 230 A 150 150 0 0 1 320 380" marker-end="url(#loop-arrow)"/>
+            <path class="loop__arrow" d="M 320 380 A 150 150 0 0 1 170 230" marker-end="url(#loop-arrow)"/>
+            <path class="loop__arrow" d="M 170 230 A 150 150 0 0 1 320 80" marker-end="url(#loop-arrow)"/>
+            <text class="loop__center" x="320" y="226" text-anchor="middle">Growth</text>
+            <text class="loop__center-sub" x="320" y="250" text-anchor="middle">compounds</text>
+            <g class="loop__node">
+              <circle cx="320" cy="80" r="6"/>
+              <text class="loop__name" x="320" y="42" text-anchor="middle">Attract</text>
+              <text class="loop__sub" x="320" y="62" text-anchor="middle">SEO, paid, social</text>
+            </g>
+            <g class="loop__node">
+              <circle cx="470" cy="230" r="6"/>
+              <text class="loop__name" x="470" y="262" text-anchor="middle">Engage</text>
+              <text class="loop__sub" x="470" y="282" text-anchor="middle">Content, email</text>
+            </g>
+            <g class="loop__node">
+              <circle cx="320" cy="380" r="6"/>
+              <text class="loop__name" x="320" y="412" text-anchor="middle">Convert</text>
+              <text class="loop__sub" x="320" y="432" text-anchor="middle">Landing pages, CRO</text>
+            </g>
+            <g class="loop__node">
+              <circle cx="170" cy="230" r="6"/>
+              <text class="loop__name" x="170" y="262" text-anchor="middle">Retain</text>
+              <text class="loop__sub" x="170" y="282" text-anchor="middle">Lifecycle, loyalty</text>
+            </g>
+          </svg>
+          <figcaption class="funnel__note">Retention feeds the top: happy customers bring the next ones.</figcaption>
         </figure>
       </div>
     </section>
