@@ -57,6 +57,12 @@
               </marker>
             </defs>
             <circle class="loop__ring" cx="320" cy="230" r="150"/>
+            <path id="loop-path" class="loop__track" d="M 320 80 A 150 150 0 1 1 320.01 80"/>
+            <circle class="loop__pulse" r="4">
+              <animateMotion dur="10s" repeatCount="indefinite">
+                <mpath href="#loop-path"/>
+              </animateMotion>
+            </circle>
             <path class="loop__arrow" d="M 320 80 A 150 150 0 0 1 470 230" marker-end="url(#loop-arrow)"/>
             <path class="loop__arrow" d="M 470 230 A 150 150 0 0 1 320 380" marker-end="url(#loop-arrow)"/>
             <path class="loop__arrow" d="M 320 380 A 150 150 0 0 1 170 230" marker-end="url(#loop-arrow)"/>
@@ -152,13 +158,31 @@
           <h2 id="kpi-title">The KPI tree</h2>
           <p class="section__note">One formula, four levers. Every report hangs off it.</p>
         </div>
-        <p class="formula">
-          <span>Revenue</span><span class="formula__op">=</span>
-          <span>Traffic</span><span class="formula__op">&times;</span>
-          <span>Conversion</span><span class="formula__op">&times;</span>
-          <span>Order value</span><span class="formula__op">&times;</span>
-          <span>Repeat</span>
-        </p>
+        <figure class="tree-figure reveal">
+          <svg class="tree" viewBox="0 0 640 200" role="img" aria-label="Revenue equals traffic times conversion times order value times repeat purchases.">
+            <g class="tree__links">
+              <path class="tree__link" d="M320 64v36"/>
+              <path class="tree__link" d="M80 100h480"/>
+              <path class="tree__link" d="M80 100v30"/>
+              <path class="tree__link" d="M240 100v30"/>
+              <path class="tree__link" d="M400 100v30"/>
+              <path class="tree__link" d="M560 100v30"/>
+            </g>
+            <rect class="tree__box" x="240" y="20" width="160" height="44" rx="6"/>
+            <text class="tree__text" x="320" y="47" text-anchor="middle">Revenue</text>
+            <rect class="tree__box" x="15" y="130" width="130" height="44" rx="6"/>
+            <text class="tree__text" x="80" y="157" text-anchor="middle">Traffic</text>
+            <rect class="tree__box" x="175" y="130" width="130" height="44" rx="6"/>
+            <text class="tree__text" x="240" y="157" text-anchor="middle">Conversion</text>
+            <rect class="tree__box" x="335" y="130" width="130" height="44" rx="6"/>
+            <text class="tree__text" x="400" y="157" text-anchor="middle">Order value</text>
+            <rect class="tree__box" x="495" y="130" width="130" height="44" rx="6"/>
+            <text class="tree__text" x="560" y="157" text-anchor="middle">Repeat</text>
+            <text class="tree__op" x="160" y="159" text-anchor="middle">&times;</text>
+            <text class="tree__op" x="320" y="159" text-anchor="middle">&times;</text>
+            <text class="tree__op" x="480" y="159" text-anchor="middle">&times;</text>
+          </svg>
+        </figure>
         <div class="plan__block">
           <h3 class="plan__title">What we measure</h3>
           <div class="measure">
