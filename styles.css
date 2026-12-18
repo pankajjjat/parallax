@@ -2,6 +2,7 @@
  * hero: Poster · nav: masthead · footer: colophon block · imagery: the product built (a live 3D field) · signature: the depth field that tilts with the pointer · ribbon: dawn
  * axes: light/grotesk-sans/chromatic-teal · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P2 H1 E1 S1 R1 V1 · weakest: proof, no client names exist, so the page shows the work itself instead */
+/* Hallmark · waive: 1 display font "Inter" - the reference site's face, kept by request */
 @import url("./tokens.css");
 @import url("./base.css");
 
