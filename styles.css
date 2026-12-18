@@ -7,12 +7,26 @@
 
 :root {
   --text-body: 1.0625rem;
-  --text-poster: clamp(3.25rem, 8vw, 7.5rem);
-  /* sRGB mirrors of the Ribbon palette, read by the WebGL canvas */
-  --scene-paper: #fbf9f3;
+  /* Ribbon dawn, warmed toward the reference site's cream ground */
+  --color-paper: oklch(96.3% 0.014 82);
+  --color-paper-2: oklch(93.6% 0.017 82);
+  --color-paper-3: oklch(90.4% 0.02 82);
+  --color-rule: oklch(87% 0.014 82);
+  --color-rule-2: oklch(91% 0.012 82);
+  --color-accent: oklch(32% 0.035 55);
+  --color-accent-soft: oklch(91% 0.025 75);
+  --color-accent-ink: oklch(98% 0.006 85);
+  --color-focus: oklch(45% 0.06 55);
+  --color-band: oklch(24% 0.025 55);
+  --color-band-ink: oklch(94% 0.012 85);
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --text-poster: clamp(3rem, 6.5vw, 6rem);
+  /* sRGB mirrors of the palette, read by the WebGL canvas */
+  --scene-paper: #f4eee5;
   --scene-ink: #23221f;
-  --scene-accent: #2f7370;
-  --scene-accent-soft: #d7e9e6;
+  --scene-accent: #4a3b2f;
+  --scene-accent-soft: #e8ddcc;
   --edge-light-strong: inset 0 1px 0 oklch(100% 0 0 / 0.22);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
@@ -591,3 +605,26 @@ html.js .family__title { display: none; }
 
 .tier { transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .tier:hover { transform: translateY(-2px); }
+
+/* Agency snapshot */
+.snapshot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; }
+.snapshot-grid > div { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+.snapshot-grid dt { font-size: var(--text-sm); color: var(--color-muted); }
+.snapshot-grid dd { margin: var(--space-xs) 0 0; font-family: var(--font-display); font-size: var(--text-section); line-height: 1; letter-spacing: var(--tracking-display); }
+
+/* Four-step framework */
+.framework { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--space-xl) 0 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }
+.framework li { padding: var(--space-md) var(--space-lg) var(--space-md) 0; }
+.framework li + li { padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
+.framework__step { font-family: var(--font-display); font-size: var(--text-title); letter-spacing: var(--tracking-display); }
+.framework p { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); max-width: 24ch; }
+.roadmap--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 60rem) {
+  .snapshot-grid, .framework, .roadmap--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .framework li + li { border-left: 0; padding-left: 0; }
+  .framework li { border-top: var(--rule-hair) solid var(--color-rule); }
+}
+@media (max-width: 40rem) {
+  .snapshot-grid, .framework, .roadmap--four { grid-template-columns: minmax(0, 1fr); }
+}
