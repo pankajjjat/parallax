@@ -40,6 +40,8 @@ export default function Accordion({ items }) {
               id={panelId}
               role="region"
               aria-labelledby={triggerId}
+              aria-hidden={!isOpen}
+              inert={!isOpen}
               className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
               }`}

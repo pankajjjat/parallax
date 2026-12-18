@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Container } from './Ui.jsx'
 
 const links = [
@@ -28,14 +28,26 @@ function CloseIcon() {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const toggleRef = useRef(null)
+  const menuRef = useRef(null)
 
   useEffect(() => {
     if (!open) return
+
+    menuRef.current?.querySelector('a')?.focus()
+    document.body.style.overflow = 'hidden'
+
     const onKey = (event) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
     }
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
   }, [open])
 
   return (
@@ -70,6 +82,7 @@ export default function Navbar() {
             </a>
             <button
               type="button"
+              ref={toggleRef}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -83,7 +96,7 @@ export default function Navbar() {
       </Container>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-ink/10 bg-cream lg:hidden">
+        <div id="mobile-menu" ref={menuRef} className="border-t border-ink/10 bg-cream lg:hidden">
           <Container className="py-5">
             <nav aria-label="Mobile" className="flex flex-col">
               {links.map((link) => (

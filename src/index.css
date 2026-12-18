@@ -90,6 +90,11 @@ dialog::backdrop {
 }
 
 /* Marquee pauses on hover, stops for reduced motion */
+.marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }

@@ -717,13 +717,13 @@ function Newsletter() {
     <section id="newsletter" aria-labelledby="newsletter-title" className="py-20 md:py-28">
       <Container>
         <div className="rounded-[2.5rem] border border-ink/15 bg-paper px-6 py-12 md:px-14 md:py-16">
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
             <div>
               <SectionLabel>Newsletter</SectionLabel>
               <Reveal>
                 <H2
                   id="newsletter-title"
-                  className="mt-4 max-w-xl text-[clamp(1.8rem,2.7vw,2.4rem)]"
+                  className="mt-4 max-w-lg text-[clamp(1.8rem,2.7vw,2.4rem)]"
                 >
                   Get updates on new work, ideas, and stories from the studio.
                 </H2>
