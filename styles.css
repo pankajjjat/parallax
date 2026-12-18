@@ -2,7 +2,7 @@
  * hero: Poster · nav: masthead · footer: colophon block · imagery: the product built (a live 3D field) · signature: the depth field that tilts with the pointer · ribbon: dawn
  * axes: light/grotesk-sans/chromatic-teal · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P2 H1 E1 S1 R1 V1 · weakest: proof, no client names exist, so the page shows the work itself instead */
-/* Hallmark · waive: 1 display font "Inter" - the reference site's face, kept by request */
+/* Hallmark · waive 1 · display font "Inter" on h1-h3 and .wordmark · the reference site's face, kept by request */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -14,11 +14,11 @@
   --color-paper-3: oklch(90.4% 0.02 82);
   --color-rule: oklch(87% 0.014 82);
   --color-rule-2: oklch(91% 0.012 82);
-  --color-accent: oklch(32% 0.035 55);
-  --color-accent-soft: oklch(91% 0.025 75);
+  --color-accent: oklch(24% 0.008 80);
+  --color-accent-soft: oklch(91% 0.006 82);
   --color-accent-ink: oklch(98% 0.006 85);
-  --color-focus: oklch(45% 0.06 55);
-  --color-band: oklch(24% 0.025 55);
+  --color-focus: oklch(35% 0.01 80);
+  --color-band: oklch(20% 0.008 80);
   --color-band-ink: oklch(94% 0.012 85);
   --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -26,8 +26,8 @@
   /* sRGB mirrors of the palette, read by the WebGL canvas */
   --scene-paper: #f4eee5;
   --scene-ink: #23221f;
-  --scene-accent: #4a3b2f;
-  --scene-accent-soft: #e8ddcc;
+  --scene-accent: #2b2926;
+  --scene-accent-soft: #e7e2d8;
   --edge-light-strong: inset 0 1px 0 oklch(100% 0 0 / 0.22);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
@@ -629,3 +629,10 @@ html.js .family__title { display: none; }
 @media (max-width: 40rem) {
   .snapshot-grid, .framework, .roadmap--four { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Essays */
+.essay { padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.essay:first-child { border-top: var(--rule-hair) solid var(--color-ink); }
+.essay h2 { max-width: 26ch; font-size: var(--text-2xl); }
+.essay p { max-width: 68ch; margin-top: var(--space-sm); color: var(--color-muted); }
+.essay .essay__lede { max-width: 52ch; color: var(--color-ink-2); font-size: var(--text-lead); }
