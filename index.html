@@ -1,395 +1,60 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Parallax - digital marketing with depth</title>
-  <meta name="description" content="Parallax is a digital marketing studio: brand strategy, SEO, paid media, social, content, email, web experiences, 3D and analytics.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>parallax - Strategy-led marketing &amp; brand growth studio</title>
+    <meta
+      name="description"
+      content="parallax brings brand strategy, distinctive design, and performance-focused marketing together to help your business stand out, reach the right people, and grow with purpose."
+    />
+    <meta name="theme-color" content="#f4efe5" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-  <header class="nav">
-    <div class="container nav__inner">
-      <a class="wordmark" href="#top" aria-label="Parallax, home">
-        <svg class="wordmark__mark" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 15.5 12 11l8 4.5M4 19 12 14.5 20 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-          <circle cx="12" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
-        </svg>
-        Parallax
-      </a>
-      <nav class="nav__links" aria-label="Primary">
-        <a href="services.html">Services</a>
-        <a href="work.html">Work</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="insights.html">Insights</a>
-        <a href="studio.html">Studio</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-      <a class="btn btn--primary nav__cta" href="#contact">Book a call</a>
-    </div>
-    <div class="progress" aria-hidden="true"><span></span></div>
-  </header>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="parallax - Strategy-led marketing &amp; brand growth studio" />
+    <meta
+      property="og:description"
+      content="Strategy. Creativity. Momentum. Brand strategy, distinctive design and performance-focused marketing for businesses ready to move forward."
+    />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
 
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="container hero__grid">
-        <h1>Depth, not decoration.</h1>
-        <div class="hero__body">
-          <p class="hero__lead lead">Strategy, media and 3D in one team. Depth that moves numbers.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#contact">Start a project</a>
-            <a class="link" href="#plan">See the plan</a>
-          </div>
-        </div>
-        <div class="hero__visual">
-          <div class="field" id="field">
-            <canvas id="scene" role="img" aria-label="A slowly turning field of layered geometric shapes in teal and ink.">A field of layered geometric shapes.</canvas>
-          </div>
-          <p class="field__hint">Move your pointer to tilt the field.</p>
-        </div>
-      </div>
-    </section>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <section class="section" id="studio-teaser" aria-labelledby="manifesto-title">
-      <div class="container">
-        <div class="section__head">
-          <h2 id="manifesto-title">A studio, not a collection.</h2>
-          <p class="section__note">Strategy, media, 3D and web at one table. <a class="link" href="studio.html">Meet the studio</a></p>
-        </div>
-        <div class="manifesto">
-          <p>We are a studio, not a collection of freelancers. Strategy, media, 3D and web sit at one table, so the idea survives the handoffs that usually kill it.</p>
-          <p>We start with the one thing worth saying, then make it impossible to scroll past. Depth is our method: layers that reward attention, not decoration that demands it.</p>
-          <p>Our clients pay for judgment, not output. We take fewer projects, argue harder in the room, and ship work that still holds up when the trend is gone.</p>
-        </div>
-        <p class="snapshot">Twenty services. Three engagement shapes. <span class="snapshot__accent">One senior team.</span> Lisbon to wherever you are.</p>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Strategy</span><span>Craft</span><span>Media</span><span>Motion</span><span>Web</span><span>Data</span><span>Story</span><span>Depth</span>
-        <span>Strategy</span><span>Craft</span><span>Media</span><span>Motion</span><span>Web</span><span>Data</span><span>Story</span><span>Depth</span>
-      </div>
-    </div>
-
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section__head">
-          <h2>Every lever, one team</h2>
-          <p class="section__note">Nineteen services across brand, reach and retention. Take one or take the whole engine.</p>
-        </div>
-        <div class="families">
-          <div class="family">
-            <h3 class="family__title">Brand and build</h3>
-            <ul class="family__list">
-              <li class="family__item"><span class="family__name">Brand strategy</span><span class="family__desc">Positioning, naming and identity.</span></li>
-              <li class="family__item"><span class="family__name">Web design and build</span><span class="family__desc">Fast sites and stores that convert.</span></li>
-              <li class="family__item"><span class="family__name">3D and motion</span><span class="family__desc">Product films and interactive scenes.</span></li>
-              <li class="family__item"><span class="family__name">Content and copy</span><span class="family__desc">Editorial, landing pages and scripts.</span></li>
-              <li class="family__item"><span class="family__name">UX and CRO</span><span class="family__desc">Journeys tested and tuned.</span></li>
-            </ul>
-          </div>
-          <div class="family">
-            <h3 class="family__title">Reach and traffic</h3>
-            <ul class="family__list">
-              <li class="family__item"><span class="family__name">SEO</span><span class="family__desc">Technical, on-page and links.</span></li>
-              <li class="family__item"><span class="family__name">AI search optimization</span><span class="family__desc">Found in answers, not just results.</span></li>
-              <li class="family__item"><span class="family__name">Local SEO</span><span class="family__desc">Maps, profiles and reviews.</span></li>
-              <li class="family__item"><span class="family__name">Paid search</span><span class="family__desc">Google, Bing and Shopping.</span></li>
-              <li class="family__item"><span class="family__name">Paid social</span><span class="family__desc">Meta, TikTok, LinkedIn and YouTube.</span></li>
-              <li class="family__item"><span class="family__name">Programmatic display</span><span class="family__desc">Reach beyond the feed.</span></li>
-              <li class="family__item"><span class="family__name">Influencer and UGC</span><span class="family__desc">Creators who already have trust.</span></li>
-              <li class="family__item"><span class="family__name">Affiliate and partnerships</span><span class="family__desc">Other people&rsquo;s audiences.</span></li>
-              <li class="family__item"><span class="family__name">Digital PR</span><span class="family__desc">Earned coverage and quality links.</span></li>
-            </ul>
-          </div>
-          <div class="family">
-            <h3 class="family__title">Convert and keep</h3>
-            <ul class="family__list">
-              <li class="family__item"><span class="family__name">Landing pages</span><span class="family__desc">Built for one action.</span></li>
-              <li class="family__item"><span class="family__name">Email and lifecycle</span><span class="family__desc">Welcome, nurture, win back.</span></li>
-              <li class="family__item"><span class="family__name">Automation and CRM</span><span class="family__desc">The right message at the right moment.</span></li>
-              <li class="family__item"><span class="family__name">Analytics and attribution</span><span class="family__desc">What actually makes money.</span></li>
-              <li class="family__item"><span class="family__name">Community and social</span><span class="family__desc">Replies, moderation, reputation.</span></li>
-              <li class="family__item"><span class="family__name">Retention and loyalty</span><span class="family__desc">Turn buyers into regulars.</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="plan">
-      <div class="container">
-        <div class="section__head">
-          <h2>The plan</h2>
-          <p class="section__note">Traffic is not the goal. A loop that turns strangers into customers, and customers into advocates, is.</p>
-        </div>
-
-        <figure class="funnel">
-          <figcaption class="funnel__caption">The growth loop, stage by stage</figcaption>
-          <ol class="funnel__stages">
-            <li class="funnel__stage funnel__stage--attract">
-              <span class="funnel__name">Attract</span>
-              <span class="funnel__channels">SEO, paid media, social, PR</span>
-            </li>
-            <li class="funnel__stage funnel__stage--engage">
-              <span class="funnel__name">Engage</span>
-              <span class="funnel__channels">Content, email, community</span>
-            </li>
-            <li class="funnel__stage funnel__stage--convert">
-              <span class="funnel__name">Convert</span>
-              <span class="funnel__channels">Landing pages, CRO, offers</span>
-            </li>
-            <li class="funnel__stage funnel__stage--retain">
-              <span class="funnel__name">Retain</span>
-              <span class="funnel__channels">Lifecycle, loyalty, CRM</span>
-            </li>
-          </ol>
-          <p class="funnel__note">Each stage feeds the next. Retention feeds the top: happy customers bring the next ones.</p>
-        </figure>
-        <ol class="framework">
-          <li><span class="framework__step">Find</span><p>The one thing worth saying.</p></li>
-          <li><span class="framework__step">Build</span><p>Site, content and campaigns.</p></li>
-          <li><span class="framework__step">Launch</span><p>Media on, tests live.</p></li>
-          <li><span class="framework__step">Compound</span><p>Keep what earns, cut the rest.</p></li>
-        </ol>
-
-        <div class="plan__block">
-          <h3 class="plan__title">The first 90 days</h3>
-          <ol class="roadmap">
-            <li class="phase">
-              <p class="phase__weeks">Weeks 1 to 4</p>
-              <h4 class="phase__name">Find the signal</h4>
-              <p>Audit, market research, positioning, measurement plan.</p>
-            </li>
-            <li class="phase">
-              <p class="phase__weeks">Weeks 5 to 8</p>
-              <h4 class="phase__name">Build the engine</h4>
-              <p>Site, content, campaign structure, tracking in place.</p>
-            </li>
-            <li class="phase">
-              <p class="phase__weeks">Weeks 9 to 12</p>
-              <h4 class="phase__name">Turn it on</h4>
-              <p>Launch, test, optimize, report what moved.</p>
-            </li>
-          </ol>
-        </div>
-
-        <div class="plan__block">
-          <h3 class="plan__title">What we measure</h3>
-          <div class="measure">
-            <div class="measure__row">
-              <p class="measure__name">Reach</p>
-              <p class="measure__q">Can they find you?</p>
-              <p class="measure__metrics">Sessions, impressions, share of voice</p>
-            </div>
-            <div class="measure__row">
-              <p class="measure__name">Demand</p>
-              <p class="measure__q">Do they want it?</p>
-              <p class="measure__metrics">Leads, signups, cost per lead</p>
-            </div>
-            <div class="measure__row">
-              <p class="measure__name">Revenue</p>
-              <p class="measure__q">Does it pay?</p>
-              <p class="measure__metrics">CAC, ROAS, lifetime value</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band grain" aria-labelledby="depth-title">
-      <div class="container band__grid">
-        <div class="band__copy">
-          <h2 id="depth-title">Flat gets scrolled. Depth gets remembered.</h2>
-          <p class="band__lead">Strategy underneath, story in the middle, motion on top. Pull one and the others move.</p>
-          <a class="link link--band" href="#contact">Start a project</a>
-        </div>
-        <div class="stage" aria-hidden="true">
-          <div class="cube">
-            <div class="cube__face cube__face--front">Strategy</div>
-            <div class="cube__face cube__face--back">Motion</div>
-            <div class="cube__face cube__face--right">Story</div>
-            <div class="cube__face cube__face--left">Craft</div>
-            <div class="cube__face cube__face--top">Growth</div>
-            <div class="cube__face cube__face--bottom">Data</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="engage">
-      <div class="container">
-        <div class="section__head">
-          <h2>Ways to work together</h2>
-          <p class="section__note">Three shapes of engagement. Same senior team in all of them.</p>
-        </div>
-        <div class="tiers">
-          <article class="tier">
-            <h3 class="tier__name">Compass</h3>
-            <p class="tier__for">For teams that need direction before they spend.</p>
-            <p class="tier__promise">We sharpen your position and hand you a direction you can act on.</p>
-            <ul class="tier__list">
-              <li>Positioning audit</li>
-              <li>Audience map</li>
-              <li>Message architecture</li>
-              <li>Channel fit review</li>
-              <li>Creative brief</li>
-              <li>Roadmap session</li>
-            </ul>
-          </article>
-          <article class="tier tier--flagship">
-            <p class="tier__marker">Most chosen</p>
-            <h3 class="tier__name">Atelier</h3>
-            <p class="tier__for">For brands running a continuous creative program.</p>
-            <p class="tier__promise">A dedicated studio team builds, ships and refines the work with you.</p>
-            <ul class="tier__list">
-              <li>Dedicated strategist and creative lead</li>
-              <li>Campaign concept and production</li>
-              <li>Content system</li>
-              <li>Paid and organic execution</li>
-              <li>Performance readouts</li>
-              <li>Seasonal reset</li>
-            </ul>
-          </article>
-          <article class="tier">
-            <h3 class="tier__name">Signature</h3>
-            <p class="tier__for">For established brands facing a defining moment.</p>
-            <p class="tier__promise">Senior partners lead the engagement personally, where precision matters more than volume.</p>
-            <ul class="tier__list">
-              <li>Partner-led strategy</li>
-              <li>Bespoke campaign concept</li>
-              <li>Art direction</li>
-              <li>Launch orchestration</li>
-              <li>Stakeholder workshops</li>
-              <li>Post-launch counsel</li>
-            </ul>
-          </article>
-        </div>
-        <p class="tier-note"><strong>What shapes the scope.</strong> Scope grows with the range of channels covered, the markets you enter, how deeply your team is involved, and the timeline you carry. We size the engagement to the work, never the other way around.</p>
-        <h3 class="plan__title plan__title--tight">In every engagement</h3>
-        <ul class="includes">
-          <li>A senior lead</li>
-          <li>Weekly working reviews</li>
-          <li>Direct access, no queue</li>
-          <li>Written strategy, not slideware</li>
-          <li>Fixed scope and price</li>
-          <li>Full handover and files</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" aria-label="Studio quote">
-      <div class="container">
-        <figure class="quote">
-          <blockquote>Our clients pay for judgment, not output.</blockquote>
-          <cite>Parallax studio</cite>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section__head">
-          <h2>Questions</h2>
-          <p class="section__note">The ones that come up before every project.</p>
-        </div>
-        <div class="faq">
-          <details class="faq__item">
-            <summary>What does the first 90 days look like?</summary>
-            <p>Three phases: find the signal, build the engine, turn it on. You get a written plan, a site and campaigns you can inspect, and a review at the end of each phase.</p>
-          </details>
-          <details class="faq__item">
-            <summary>Do you work with in-house teams?</summary>
-            <p>Often. We can lead, join a squad, or hand over after a launch, with the documentation your team needs to keep going.</p>
-          </details>
-          <details class="faq__item">
-            <summary>Do you build the website too?</summary>
-            <p>Yes. Design, build, 3D and analytics come from the same team, so the campaigns and the site never drift apart.</p>
-          </details>
-          <details class="faq__item">
-            <summary>How do you measure success?</summary>
-            <p>Business outcomes first: leads, revenue and retention. Reach and engagement are diagnostics, not trophies.</p>
-          </details>
-          <details class="faq__item">
-            <summary>What do you need from us?</summary>
-            <p>Access to your analytics and ad accounts, one decision-maker, and a point of view worth defending.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="container contact">
-        <div class="contact__copy">
-          <h2>Let&rsquo;s make something that moves.</h2>
-          <p>Tell us about the brand, the audience and the deadline.</p>
-          <p class="contact__mail"><a class="link link--big" href="mailto:hello@parallax.studio">hello@parallax.studio</a></p>
-        </div>
-        <form class="form" id="brief">
-          <div class="form__row">
-            <label for="name">Name</label>
-            <input id="name" name="name" autocomplete="name" required>
-          </div>
-          <div class="form__row">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="form__row">
-            <label for="project">What are you building?</label>
-            <textarea id="project" name="project" rows="4" required></textarea>
-          </div>
-          <button class="btn btn--primary" type="submit">Send brief</button>
-          <p class="form__note" id="form-status" role="status">This opens your mail app with the brief ready to send.</p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p class="footer__mast" aria-hidden="true">Parallax</p>
-      <div class="footer__grid">
-        <div class="footer__col">
-          <p class="footer__label">Site</p>
-          <a href="services.html">Services</a>
-          <a href="studio.html">Studio</a>
-          <a href="plan.html">Plan</a>
-          <a href="work.html">Work</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="insights.html">Insights</a>
-          <a href="careers.html">Careers</a>
-          <a href="contact.html">Contact</a>
-        </div>
-        <div class="footer__col">
-          <p class="footer__label">Elsewhere</p>
-          <!-- Replace with your own profiles -->
-          <a href="#">LinkedIn</a>
-          <a href="#">Instagram</a>
-          <a href="#">Dribbble</a>
-        </div>
-        <div class="footer__col">
-          <p class="footer__label">Say hello</p>
-          <a href="mailto:hello@parallax.studio">hello@parallax.studio</a>
-          <p>Lisbon, working worldwide.</p>
-        </div>
-      </div>
-      <div class="footer__base">
-        <p>&copy; 2026 Parallax Studio</p>
-        <p>Built with three.js</p>
-        <a href="#top">Back to top</a>
-      </div>
-    </div>
-  </footer>
-
-  <script type="module" src="scene.js"></script>
-  <script src="main.js" defer></script>
-</body>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "parallax",
+        "description": "A strategy-led marketing and brand growth studio.",
+        "email": "hello@parallax.example",
+        "telephone": "+1-555-010-2480",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "120 Market Street, Suite 400",
+          "addressLocality": "New York",
+          "addressRegion": "NY",
+          "postalCode": "10005",
+          "addressCountry": "US"
+        },
+        "openingHours": "Mo-Fr 09:00-17:00"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="root"></div>
+    <noscript>parallax needs JavaScript enabled to display this page.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
