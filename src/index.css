@@ -50,6 +50,10 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
+
+  header :focus-visible {
+    outline-color: var(--color-ink);
+  }
 }
 
 .skip-link {

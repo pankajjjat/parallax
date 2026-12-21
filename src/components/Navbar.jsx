@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Container, BrandMark } from './Ui.jsx'
 
 const links = [
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#about' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Insights', href: '#insights' },
-  { label: 'Careers', href: '#contact' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Work', href: '/work/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Insights', href: '/insights/' },
+  { label: 'Careers', href: '/careers/' },
 ]
 
 function MenuIcon() {
@@ -30,32 +29,68 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const toggleRef = useRef(null)
   const menuRef = useRef(null)
+  const path = typeof window === 'undefined' ? '/' : window.location.pathname
+  const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href))
 
   useEffect(() => {
     if (!open) return
 
     menuRef.current?.querySelector('a')?.focus()
-    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+    const background = [...document.querySelectorAll('main, footer')]
+    background.forEach((element) => {
+      element.inert = true
+    })
 
     const onKey = (event) => {
       if (event.key === 'Escape') {
         setOpen(false)
         toggleRef.current?.focus()
+        return
+      }
+      if (event.key !== 'Tab') return
+
+      const items = [
+        toggleRef.current,
+        ...(menuRef.current?.querySelectorAll('a[href], button:not([disabled])') ?? []),
+      ].filter(Boolean)
+      if (!items.length) return
+
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
       }
     }
     document.addEventListener('keydown', onKey)
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
+      background.forEach((element) => {
+        element.inert = false
+      })
     }
   }, [open])
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const onChange = (event) => {
+      if (event.matches) setOpen(false)
+    }
+    desktop.addEventListener('change', onChange)
+    return () => desktop.removeEventListener('change', onChange)
+  }, [])
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-cream/80 backdrop-blur-xl">
       <Container>
         <div className="flex h-16 items-center justify-between gap-6 md:h-20">
           <a
-            href="#top"
+            href="/"
             aria-label="PARALLAX - home"
             className="group flex items-center gap-2.5"
           >
@@ -70,7 +105,12 @@ export default function Navbar() {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm text-ink/70 transition-colors duration-200 hover:text-ink"
+                aria-current={isActive(link.href) ? 'location' : undefined}
+                className={`text-sm transition-colors duration-200 hover:text-ink ${
+                  isActive(link.href)
+                    ? 'text-ink underline decoration-accent decoration-2 underline-offset-8'
+                    : 'text-ink/70'
+                }`}
               >
                 {link.label}
               </a>
@@ -79,7 +119,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2">
             <a
-              href="#contact"
+              href="/contact/"
               className="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-300 hover:bg-ink hover:text-cream sm:inline-flex"
             >
               Start a Project
@@ -88,7 +128,7 @@ export default function Navbar() {
               type="button"
               ref={toggleRef}
               aria-expanded={open}
-              aria-controls="mobile-menu"
+              aria-controls={open ? 'mobile-menu' : undefined}
               aria-label={open ? 'Close menu' : 'Open menu'}
               onClick={() => setOpen((value) => !value)}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 transition-colors duration-200 hover:border-ink lg:hidden"
@@ -107,6 +147,7 @@ export default function Navbar() {
                 <a
                   key={link.label}
                   href={link.href}
+                  aria-current={isActive(link.href) ? 'location' : undefined}
                   onClick={() => setOpen(false)}
                   className="border-b border-ink/10 py-4 font-display text-2xl leading-none"
                 >
@@ -115,7 +156,7 @@ export default function Navbar() {
               ))}
             </nav>
             <a
-              href="#contact"
+              href="/contact/"
               onClick={() => setOpen(false)}
               className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-medium text-ink"
             >

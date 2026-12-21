@@ -2,59 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import { Container, BrandMark } from './Ui.jsx'
 
 const explore = [
-  { label: 'Home', href: '#top' },
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#about' },
-]
-
-const company = [
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Insights', href: '#insights' },
-  { label: 'Careers', href: '#contact' },
-  { label: 'Contact', href: '#contact' },
-]
-
-const socials = [
-  {
-    label: 'Instagram',
-    href: 'https://instagram.com',
-    path: (
-      <>
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
-      </>
-    ),
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://linkedin.com',
-    path: (
-      <path
-        d="M4.5 9h3v10.5h-3V9Zm1.5-4.6a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM10.5 9h3v1.5c.5-.9 1.7-1.8 3.4-1.8 2.6 0 3.6 1.6 3.6 4.4v6.4h-3v-5.7c0-1.4-.5-2.3-1.8-2.3-1.1 0-1.8.8-2 1.5-.1.2-.2.6-.2.9v5.6h-3V9Z"
-        fill="currentColor"
-        stroke="none"
-      />
-    ),
-  },
-  {
-    label: 'X',
-    href: 'https://x.com',
-    path: (
-      <path
-        d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.4L6.2 22H3l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L6.9 3.9H5.1L17.8 20Z"
-        fill="currentColor"
-        stroke="none"
-      />
-    ),
-  },
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Work', href: '/work/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Insights', href: '/insights/' },
+  { label: 'Careers', href: '/careers/' },
+  { label: 'Contact', href: '/contact/' },
 ]
 
 const legalCopy = {
   privacy: {
     title: 'Privacy Policy',
-    body: 'We collect only what you send us: your email if you subscribe, and the details you share when you contact us. We never sell it. Email hello@parallax.example to have your details removed.',
+    body: 'We collect only what you send us: your email if you subscribe, and the details you share when you contact us. We never sell it. Contact details for data requests will be published at launch.',
   },
   terms: {
     title: 'Terms & Conditions',
@@ -65,7 +25,7 @@ const legalCopy = {
 function FooterColumn({ title, links }) {
   return (
     <div>
-      <h3 className="text-sm font-medium text-cream">{title}</h3>
+      <h2 className="text-sm font-medium text-cream">{title}</h2>
       <ul className="mt-4 space-y-3 text-sm text-cream/60">
         {links.map((link) => (
           <li key={link.label}>
@@ -90,9 +50,9 @@ export default function Footer() {
   return (
     <footer className="bg-ink text-cream">
       <Container className="pb-8 pt-16 md:pt-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_0.6fr_0.6fr_1.1fr]">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.6fr_0.7fr_1fr]">
           <div>
-            <a href="#top" className="inline-flex items-center gap-3">
+            <a href="/" className="inline-flex items-center gap-3">
               <BrandMark className="h-8 w-8 text-cream" />
               <span className="font-display text-4xl font-semibold uppercase leading-none tracking-[0.02em]">
                 PARALLAX
@@ -102,48 +62,21 @@ export default function Footer() {
               parallax is a strategy-led marketing and brand growth studio helping businesses
               connect clear thinking with creative execution.
             </p>
-            <ul className="mt-6 flex gap-2">
-              {socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`parallax on ${social.label}`}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-cream/20 text-cream/70 transition-colors duration-200 hover:border-cream hover:text-cream"
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className="h-4 w-4">
-                      {social.path}
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <FooterColumn title="Explore" links={explore} />
-          <FooterColumn title="Company" links={company} />
 
           <div>
-            <h3 className="text-sm font-medium text-cream">Contact</h3>
-            <ul className="mt-4 space-y-3 text-sm text-cream/60">
-              <li>
-                <a href="mailto:hello@parallax.example" className="transition-colors duration-200 hover:text-cream">
-                  hello@parallax.example
-                </a>
-              </li>
-              <li>
-                <a href="tel:+15550102480" className="transition-colors duration-200 hover:text-cream">
-                  +1 (555) 010-2480
-                </a>
-              </li>
-              <li>
-                120 Market Street, Suite 400
-                <br />
-                New York, NY 10005
-              </li>
-              <li>Monday-Friday, 9:00 AM-5:00 PM</li>
-            </ul>
+            <h2 className="text-sm font-medium text-cream">Contact</h2>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/60">
+              Email, phone, social profiles and our studio address will be published after launch.
+            </p>
+            <a
+              href="/contact/"
+              className="mt-4 inline-block text-sm text-cream underline decoration-cream/30 underline-offset-4 transition-colors duration-200 hover:decoration-cream"
+            >
+              Contact the studio
+            </a>
           </div>
         </div>
 

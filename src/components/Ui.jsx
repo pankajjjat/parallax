@@ -22,7 +22,7 @@ export function H2({ id, className = '', children }) {
   return (
     <h2
       id={id}
-      className={`font-display text-[clamp(2.1rem,4.2vw,3.75rem)] font-medium leading-[1.03] tracking-[-0.035em] ${className}`}
+      className={`font-display text-[clamp(2.1rem,4.2vw,3.75rem)] font-medium leading-[1.03] tracking-[-0.035em] text-balance ${className}`}
     >
       {children}
     </h2>
