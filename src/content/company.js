@@ -1,8 +1,3 @@
-export const founders = [
-  { name: 'Kaushal Sharma', role: 'Founder' },
-  { name: 'Pankaj Singh', role: 'Co-founder' },
-]
-
 export const marqueeItems = [
   'Real Estate Marketing',
   'Mortgage Lead Generation',

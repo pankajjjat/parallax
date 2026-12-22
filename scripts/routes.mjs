@@ -52,9 +52,9 @@ export const routes = [
   {
     path: '/about/',
     page: 'about',
-    title: 'About - Founder-led marketing studio | PARALLAX',
+    title: 'About - Marketing studio for real estate | PARALLAX',
     description:
-      'Parallax is a strategy-led marketing and brand growth studio for real estate and mortgage companies, founded by Kaushal Sharma and Pankaj Singh.',
+      'Parallax is a strategy-led marketing and brand growth studio for real estate and mortgage companies: brand strategy, design and campaigns.',
   },
   {
     path: '/insights/',
@@ -85,6 +85,20 @@ export const routes = [
     title: 'Contact - Start a project | PARALLAX',
     description:
       'Tell us about your market, your team, and the challenge. Parallax works with real estate and mortgage companies.',
+  },
+  {
+    path: '/privacy/',
+    page: 'privacy',
+    title: 'Privacy Policy | PARALLAX',
+    description:
+      'How Parallax handles the information you share through this site: what we collect, why, how long we keep it, and the choices you have.',
+  },
+  {
+    path: '/terms/',
+    page: 'terms',
+    title: 'Terms & Conditions | PARALLAX',
+    description:
+      'The terms for using the Parallax website, and how project engagements are agreed in writing before work starts.',
   },
   {
     path: '/404.html',

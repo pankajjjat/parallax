@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>PARALLAX Insights</title>
+    <link>https://parallax.example/insights/</link>
+    <description>Notes on real estate marketing, lending, and brand from the Parallax studio.</description>
+    <language>en-us</language>
+    <item>
+      <title>Mortgage Leads That Convert: Fewer Forms, Better Questions</title>
+      <link>https://parallax.example/insights/mortgage-leads-that-convert/</link>
+      <guid>https://parallax.example/insights/mortgage-leads-that-convert/</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>More form fills is not the goal. A shorter path and a clearer next step usually beat a bigger list.</description>
+    </item>
+    <item>
+      <title>The Listing Launch Checklist Most Teams Skip</title>
+      <link>https://parallax.example/insights/listing-launch-checklist/</link>
+      <guid>https://parallax.example/insights/listing-launch-checklist/</guid>
+      <pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate>
+      <description>A consistent launch is less about budget and more about sequencing, assets, and who does what.</description>
+    </item>
+    <item>
+      <title>What Compliance Actually Needs From Marketing Creative</title>
+      <link>https://parallax.example/insights/mortgage-marketing-compliance-creative/</link>
+      <guid>https://parallax.example/insights/mortgage-marketing-compliance-creative/</guid>
+      <pubDate>Fri, 18 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Approval gets faster when the creative is built for review instead of cleaned up afterward.</description>
+    </item>
+    <item>
+      <title>How to Read a Listing Campaign Report Without Lying to Yourself</title>
+      <link>https://parallax.example/insights/reading-a-listing-campaign-report/</link>
+      <guid>https://parallax.example/insights/reading-a-listing-campaign-report/</guid>
+      <pubDate>Sat, 22 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Clicks feel good. Showings and offers tell you whether the campaign worked.</description>
+    </item>
+    <item>
+      <title>Brand or Demand? Brokerages Usually Need Both, in That Order</title>
+      <link>https://parallax.example/insights/brand-or-demand-brokerages/</link>
+      <guid>https://parallax.example/insights/brand-or-demand-brokerages/</guid>
+      <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Demand gets the phone ringing. Brand decides whether anyone picks up.</description>
+    </item>
+    <item>
+      <title>The First 90 Days With a New Marketing Partner</title>
+      <link>https://parallax.example/insights/first-90-days-marketing-partner/</link>
+      <guid>https://parallax.example/insights/first-90-days-marketing-partner/</guid>
+      <pubDate>Thu, 25 Jun 2026 00:00:00 GMT</pubDate>
+      <description>The early weeks are for access, agreement, and one honest baseline.</description>
+    </item>
+  </channel>
+</rss>

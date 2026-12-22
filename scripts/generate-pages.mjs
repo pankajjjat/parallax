@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { routes } from './routes.mjs'
-import { services, work, posts, images, faqs, founders, srcSet } from '../src/content/index.js'
+import { services, work, posts, images, faqs, srcSet } from '../src/content/index.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ORIGIN = (process.env.SITE_ORIGIN ?? 'https://parallax.example').replace(/\/$/, '')
@@ -26,7 +26,6 @@ const organization = {
   priceRange: '$$',
   areaServed: 'Worldwide',
   knowsAbout: ['Real estate marketing', 'Mortgage marketing', 'Brand strategy', 'Media planning'],
-  founder: founders.map((founder) => ({ '@type': 'Person', name: founder.name })),
 }
 
 const website = {
@@ -77,7 +76,7 @@ function pageSchema(route) {
           provider: publisher,
           areaServed: 'Worldwide',
         },
-        breadcrumb([['Services', `${ORIGIN}/services/`], [service.title]]),
+        breadcrumb([['Home', `${ORIGIN}/`], ['Services', `${ORIGIN}/services/`], [service.title]]),
         faqSchema,
       ]
     }
@@ -96,7 +95,7 @@ function pageSchema(route) {
           publisher,
           mainEntityOfPage: url,
         },
-        breadcrumb([['Work', `${ORIGIN}/work/`], [project.client]]),
+        breadcrumb([['Home', `${ORIGIN}/`], ['Work', `${ORIGIN}/work/`], [project.client]]),
       ]
     }
     case 'post': {
@@ -114,26 +113,53 @@ function pageSchema(route) {
           publisher,
           mainEntityOfPage: url,
         },
-        breadcrumb([['Insights', `${ORIGIN}/insights/`], [post.title]]),
+        breadcrumb([['Home', `${ORIGIN}/`], ['Insights', `${ORIGIN}/insights/`], [post.title]]),
       ]
     }
+    case 'services':
+      return [
+        { '@type': 'CollectionPage', name: 'Services', url, isPartOf: { '@id': `${ORIGIN}/#website` } },
+        breadcrumb([['Home', `${ORIGIN}/`], ['Services', url]]),
+      ]
+    case 'work':
+      return [
+        { '@type': 'CollectionPage', name: 'Work', url, isPartOf: { '@id': `${ORIGIN}/#website` } },
+        breadcrumb([['Home', `${ORIGIN}/`], ['Work', url]]),
+      ]
     case 'insights':
-      return [{ '@type': 'Blog', name: 'PARALLAX Insights', url, publisher }]
+      return [
+        { '@type': 'Blog', name: 'PARALLAX Insights', url, publisher },
+        breadcrumb([['Home', `${ORIGIN}/`], ['Insights', url]]),
+      ]
     case 'about':
-      return [{ '@type': 'AboutPage', url, about: publisher }]
+      return [
+        { '@type': 'AboutPage', url, about: publisher },
+        breadcrumb([['Home', `${ORIGIN}/`], ['About', url]]),
+      ]
     case 'contact':
-      return [{ '@type': 'ContactPage', url }]
+      return [
+        { '@type': 'ContactPage', url },
+        breadcrumb([['Home', `${ORIGIN}/`], ['Contact', url]]),
+      ]
+    case 'careers':
+      return [
+        { '@type': 'WebPage', name: 'Careers', url, isPartOf: { '@id': `${ORIGIN}/#website` } },
+        breadcrumb([['Home', `${ORIGIN}/`], ['Careers', url]]),
+      ]
+    case 'privacy':
+    case 'terms':
+      return [
+        { '@type': 'WebPage', name: route.title, url, isPartOf: { '@id': `${ORIGIN}/#website` } },
+        breadcrumb([['Home', `${ORIGIN}/`], [route.title.replace(' | PARALLAX', '')]]),
+      ]
     default:
       return []
   }
 }
 
 const ogFrom = (url) => {
-  const parsed = new URL(url)
-  parsed.searchParams.set('w', '1200')
-  parsed.searchParams.set('h', '630')
-  parsed.searchParams.set('fit', 'crop')
-  return parsed.toString()
+  const match = url.match(/\/images\/([a-zA-Z]+)-\d+\.webp$/)
+  return match ? `${ORIGIN}/og/${match[1]}.png` : OG_IMAGE
 }
 
 function shell(route) {
@@ -171,6 +197,7 @@ function shell(route) {
     <meta name="author" content="PARALLAX" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="PARALLAX Insights" href="/feed.xml" />
 ${noindex ? '' : `    <link rel="canonical" href="${canonical}" />\n`}
     <meta property="og:type" content="${ogType}" />
     <meta property="og:site_name" content="PARALLAX" />
@@ -180,6 +207,8 @@ ${noindex ? '' : `    <link rel="canonical" href="${canonical}" />\n`}
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:image" content="${esc(ogImage)}" />
     <meta property="og:image:alt" content="${esc(ogAlt)}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
@@ -228,5 +257,28 @@ writeFileSync(
   join(root, 'public/robots.txt'),
   `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`,
 )
+
+const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>PARALLAX Insights</title>
+    <link>${ORIGIN}/insights/</link>
+    <description>Notes on real estate marketing, lending, and brand from the Parallax studio.</description>
+    <language>en-us</language>
+${posts
+  .map(
+    (post) => `    <item>
+      <title>${esc(post.title)}</title>
+      <link>${ORIGIN}/insights/${post.slug}/</link>
+      <guid>${ORIGIN}/insights/${post.slug}/</guid>
+      <pubDate>${new Date(post.date).toUTCString()}</pubDate>
+      <description>${esc(post.excerpt)}</description>
+    </item>`,
+  )
+  .join('\n')}
+  </channel>
+</rss>
+`
+writeFileSync(join(root, 'public/feed.xml'), feed)
 
 console.log(`Generated ${routes.length} pages, the sitemap and robots.txt.`)

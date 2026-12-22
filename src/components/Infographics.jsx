@@ -179,7 +179,7 @@ export function JourneyDiagram({ variant = 'buyer' }) {
               style={{ width: `${100 - index * 15}%` }}
             >
               <span className="font-display text-sm font-medium">{stage.name}</span>
-              <span className="ml-auto hidden text-[10px] uppercase tracking-[0.1em] text-ink/50 sm:block">
+              <span className="ml-auto hidden text-[10px] uppercase tracking-[0.1em] text-ink/70 sm:block">
                 {stage.signal}
               </span>
             </div>

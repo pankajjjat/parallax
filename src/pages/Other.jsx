@@ -10,7 +10,7 @@ import {
 } from '../components/Ui.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Photo from '../components/Photo.jsx'
-import { FoundersList, FaqSection } from '../components/Sections.jsx'
+import { FaqSection } from '../components/Sections.jsx'
 import {
   JourneyDiagram,
   MeasurementChain,
@@ -43,6 +43,13 @@ const diagramCopy = {
   },
 }
 
+const formatDate = (value) =>
+  new Date(`${value}T00:00:00`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  })
+
 export function PageHero({ label, title, intro, crumbs, children }) {
   return (
     <section className="border-b border-ink/10 bg-sand/40 pb-16 pt-14 md:pb-20 md:pt-20">
@@ -54,7 +61,10 @@ export function PageHero({ label, title, intro, crumbs, children }) {
                 <li key={crumb.label} className="flex items-center gap-2">
                   {index > 0 && <span aria-hidden="true">/</span>}
                   {crumb.href ? (
-                    <a href={crumb.href} className="transition-colors hover:text-ink">
+                    <a
+                      href={crumb.href}
+                      className="-my-2 inline-flex min-h-8 items-center py-2 transition-colors hover:text-ink"
+                    >
                       {crumb.label}
                     </a>
                   ) : (
@@ -93,7 +103,7 @@ export function PageCta() {
             </p>
           </div>
           <ButtonLink href="/contact/">
-            Start a Conversation <ArrowUpRight className="h-4 w-4" />
+            Start a project <ArrowUpRight className="h-4 w-4" />
           </ButtonLink>
         </div>
       </Container>
@@ -136,6 +146,7 @@ export function ServicesPage() {
     <>
       <PageHero
         label="Services"
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
         title="Marketing built for real estate and mortgage."
         intro="Four ways we help property and lending teams earn trust and generate qualified leads. Each engagement is scoped to your market, your review process, and your goals."
       />
@@ -256,7 +267,7 @@ export function ServiceDetailPage({ slug }) {
         label="Services"
         title={service.title}
         intro={service.intro}
-        crumbs={[{ label: 'Services', href: '/services/' }, { label: service.title }]}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: service.title }]}
       >
         <Reveal delay={140}>
           <ul className="mt-8 flex flex-wrap gap-2">
@@ -412,6 +423,7 @@ export function WorkPage() {
     <>
       <PageHero
         label="Work"
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Work' }]}
         title="Selected work with property and lending teams."
         intro="A small number of engagements, described honestly. Figures are illustrative until each client approves their own case study."
       />
@@ -487,7 +499,7 @@ export function WorkDetailPage({ slug }) {
         label={`Work / ${project.client}`}
         title={project.title}
         intro={project.summary}
-        crumbs={[{ label: 'Work', href: '/work/' }, { label: project.client }]}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Work', href: '/work/' }, { label: project.client }]}
       />
       <section className="py-20 md:py-28">
         <Container>
@@ -589,8 +601,9 @@ export function AboutPage() {
     <>
       <PageHero
         label="About"
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
         title="A small studio with a clear point of view."
-        intro="Parallax is a strategy-led marketing and brand growth studio for real estate and mortgage companies. We are founder-led and small on purpose: the people you meet are the people doing the work."
+        intro="Parallax is a strategy-led marketing and brand growth studio for real estate and mortgage companies. We are small on purpose: the people you meet are the people doing the work."
       />
       <section className="py-20 md:py-28">
         <Container>
@@ -614,8 +627,6 @@ export function AboutPage() {
               </p>
             </div>
           </div>
-
-          <FoundersList className="mt-16" />
         </Container>
       </section>
 
@@ -691,7 +702,7 @@ export function AboutPage() {
           <Reveal>
             <H2 className="mt-5 max-w-2xl">What we don&rsquo;t do.</H2>
           </Reveal>
-          <dl className="mt-10 grid gap-8 md:grid-cols-3">
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
             {[
               {
                 title: 'Guarantee lead counts',
@@ -708,14 +719,14 @@ export function AboutPage() {
             ].map((item, index) => (
               <Reveal key={item.title} delay={index * 80}>
                 <div className="border-t border-ink/15 pt-5">
-                  <dt className="font-display text-xl font-medium tracking-[-0.02em]">
+                  <h3 className="font-display text-xl font-medium tracking-[-0.02em]">
                     {item.title}
-                  </dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-muted">{item.text}</dd>
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
                 </div>
               </Reveal>
             ))}
-          </dl>
+          </div>
         </Container>
       </section>
 
@@ -729,6 +740,7 @@ export function InsightsPage() {
     <>
       <PageHero
         label="Insights"
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights' }]}
         title="Ideas for sharper property and lending marketing."
         intro="Short, practical notes from the studio. No trend reports, no ten-step frameworks."
       />
@@ -745,10 +757,10 @@ export function InsightsPage() {
                     <Photo
                       src={post.image}
                       alt={post.alt}
-                      widths={[300, 900]}
+                      widths={[450, 900]}
                       sizes="(min-width: 768px) 180px, 100vw"
                       width="900"
-                      height="600"
+                      height="675"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] md:aspect-[3/2]"
                     />
                   </div>
@@ -757,7 +769,7 @@ export function InsightsPage() {
                       <span className="rounded-full bg-sand px-3 py-1 font-medium text-ink/70">
                         {post.category}
                       </span>
-                      <time dateTime={post.date}>{post.date}</time>
+                      <time dateTime={post.date}>{formatDate(post.date)}</time>
                       <span aria-hidden="true">·</span>
                       <span>{post.read}</span>
                     </p>
@@ -790,10 +802,10 @@ export function PostPage({ slug }) {
         label={post.category}
         title={post.title}
         intro={post.excerpt}
-        crumbs={[{ label: 'Insights', href: '/insights/' }, { label: post.category }]}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: post.category }]}
       >
         <p className="mt-6 flex flex-wrap items-center gap-3 text-xs text-muted">
-          <time dateTime={post.date}>{post.date}</time>
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
           <span aria-hidden="true">·</span>
           <span>{post.read}</span>
         </p>
@@ -805,10 +817,10 @@ export function PostPage({ slug }) {
               <Photo
                 src={post.image}
                 alt={post.alt}
-                widths={[600, 900]}
+                widths={[450, 900]}
                 sizes="(min-width: 672px) 672px, 100vw"
                 width="900"
-                height="506"
+                height="675"
                 className="aspect-[16/9] w-full object-cover"
               />
             </div>
@@ -880,8 +892,9 @@ export function CareersPage() {
     <>
       <PageHero
         label="Careers"
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Careers' }]}
         title="Do your best work with people who care about the work."
-        intro="We're a small, senior team. Fewer layers, more ownership, and enough room to think before we make."
+        intro="We&rsquo;re a small, senior team. Fewer layers, more ownership, and enough room to think before we make."
       />
       <section className="py-20 md:py-28">
         <Container>
@@ -1007,7 +1020,7 @@ export function ContactPage() {
   const [message, setMessage] = useState(() => {
     if (typeof window === 'undefined') return ''
     const role = new URLSearchParams(window.location.search).get('role')
-    return role ? `I'm interested in the ${role} role.` : ''
+    return role ? `I’m interested in the ${role} role.` : ''
   })
 
   function handleSubmit(event) {
@@ -1022,7 +1035,8 @@ export function ContactPage() {
     <>
       <PageHero
         label="Contact"
-        title="Let's talk about what you're trying to move."
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+        title="Let&rsquo;s talk about what you&rsquo;re trying to move."
         intro="Tell us about your market, your team, and the challenge. Direct contact details go live at launch; until then this form is the best way to reach us."
       />
       <section className="py-20 md:py-28">
@@ -1175,13 +1189,236 @@ export function ContactPage() {
   )
 }
 
+const legalUpdated = 'December 22, 2026'
+
+function LegalSection({ title, children }) {
+  return (
+    <section className="border-t border-ink/15 pt-8">
+      <h2 className="font-display text-xl font-medium tracking-[-0.02em] md:text-2xl">{title}</h2>
+      <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted md:text-base">{children}</div>
+    </section>
+  )
+}
+
+export function PrivacyPage() {
+  return (
+    <>
+      <PageHero
+        label="Legal"
+        title="Privacy Policy"
+        intro="What we collect through this site, why we collect it, and the choices you have."
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]}
+      />
+      <section className="py-16 md:py-24">
+        <Container>
+          <div className="max-w-3xl space-y-8">
+            <p className="text-xs text-muted">Last updated: {legalUpdated}</p>
+
+            <LegalSection title="Who we are">
+              <p>
+                Parallax is a marketing and brand growth studio for real estate and mortgage
+                companies. This policy covers the Parallax website and the forms on it. You can
+                reach us through the <a className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink" href="/contact/">contact page</a>.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="What we collect">
+              <ul className="list-disc space-y-2 pl-5">
+                <li>
+                  <strong className="font-medium text-ink">Contact form:</strong> your name, email
+                  address, company (optional), and the message you write.
+                </li>
+                <li>
+                  <strong className="font-medium text-ink">Newsletter:</strong> your email address
+                  if you choose to subscribe.
+                </li>
+                <li>
+                  <strong className="font-medium text-ink">Technical data:</strong> our hosting
+                  provider may process standard server logs such as IP address, browser type, and
+                  the pages requested, to deliver the site and keep it secure.
+                </li>
+              </ul>
+              <p>We do not ask for payment details or sensitive personal information through this site.</p>
+            </LegalSection>
+
+            <LegalSection title="How we use it">
+              <ul className="list-disc space-y-2 pl-5">
+                <li>To reply to your inquiry and discuss a possible project.</li>
+                <li>To send the newsletter you asked for, until you unsubscribe.</li>
+                <li>To operate, secure, and improve the site.</li>
+                <li>To meet legal obligations and enforce our terms.</li>
+              </ul>
+              <p>We do not sell your personal information, and we do not use it for advertising profiles.</p>
+            </LegalSection>
+
+            <LegalSection title="Cookies and analytics">
+              <p>
+                The site does not set advertising cookies. If we add privacy-friendly analytics,
+                it will measure aggregate traffic without building individual profiles. Your
+                browser settings let you block or delete cookies at any time.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="Who we share it with">
+              <p>
+                We share information only with service providers that help us run the site and
+                communicate with you, such as our hosting and email providers, and only for those
+                purposes. We may also disclose information if the law requires it or to protect
+                our rights.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="How long we keep it">
+              <p>
+                Inquiries are kept for as long as needed to handle them and to maintain business
+                records, then deleted. Newsletter addresses are kept until you unsubscribe. Server
+                logs are kept for the hosting provider&rsquo;s normal retention period.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="Your choices">
+              <p>
+                You can ask us to access, correct, or delete the information you sent, or to stop
+                contacting you, by writing through the contact page. You can unsubscribe from the
+                newsletter with the link in any email. Depending on where you live, you may have
+                additional rights under local privacy law, and we honor requests that apply.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="Security and transfers">
+              <p>
+                We use reasonable technical and organizational measures to protect what you send.
+                No method of transmission over the internet is completely secure, so please do not
+                send sensitive information through the site. Our providers may process data in
+                other countries, with safeguards appropriate to the transfer.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="Children">
+              <p>The site is intended for businesses and is not directed at children under 16.</p>
+            </LegalSection>
+
+            <LegalSection title="Changes">
+              <p>
+                We may update this policy as the site or our services change. The date above is
+                always the current version.
+              </p>
+            </LegalSection>
+          </div>
+        </Container>
+      </section>
+    </>
+  )
+}
+
+export function TermsPage() {
+  return (
+    <>
+      <PageHero
+        label="Legal"
+        title="Terms & Conditions"
+        intro="The terms for using this website, and how project work is agreed."
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Terms & Conditions' }]}
+      />
+      <section className="py-16 md:py-24">
+        <Container>
+          <div className="max-w-3xl space-y-8">
+            <p className="text-xs text-muted">Last updated: {legalUpdated}</p>
+
+            <LegalSection title="Acceptance">
+              <p>
+                By using this website you agree to these terms. If you do not agree, please stop
+                using the site.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="Use of the site">
+              <p>
+                You may read, share links to, and print pages for your own lawful purposes. You may
+                not attempt to disrupt the site, gain unauthorized access, scrape it at a scale that
+                harms it, or use it to break the law.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="Intellectual property">
+              <p>
+                The site content, design, text, and marks are owned by Parallax or its licensors
+                and are protected by intellectual property law. Nothing here gives you a license
+                beyond browsing the site. Client work shown in the portfolio remains subject to
+                the agreements under which it was created.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="No professional advice">
+              <p>
+                Articles and pages on this site are general marketing information, not legal,
+                financial, lending, or real estate advice. Mortgage and real estate activities
+                are regulated, and you should rely on your own licensed professionals for a
+                specific decision.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="Project engagements">
+              <p>
+                Any project is governed by a separate written agreement that sets out scope,
+                fees, timelines, ownership, confidentiality, and termination. If these terms
+                conflict with that agreement, the signed agreement controls.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="Third-party links">
+              <p>
+                The site may link to other websites. We do not control them and are not
+                responsible for their content or practices.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="Disclaimers">
+              <p>
+                The site is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without
+                warranties of any kind, express or implied, including fitness for a particular
+                purpose. We do not warrant that it will be uninterrupted, error-free, or that any
+                marketing result will follow from reading it.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="Limitation of liability">
+              <p>
+                To the fullest extent permitted by law, Parallax is not liable for indirect,
+                incidental, special, or consequential damages, or for lost profits or data,
+                arising from your use of the site. Our total liability relating to the site is
+                limited to one hundred US dollars.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="Governing law">
+              <p>
+                These terms are governed by the laws applicable at the studio&rsquo;s principal
+                place of business, without regard to conflict-of-law rules. Courts there have
+                exclusive jurisdiction, unless local consumer law gives you another forum.
+              </p>
+            </LegalSection>
+
+            <LegalSection title="Changes and contact">
+              <p>
+                We may update these terms; the date above shows the current version. Questions
+                can be sent through the <a className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink" href="/contact/">contact page</a>.
+              </p>
+            </LegalSection>
+          </div>
+        </Container>
+      </section>
+    </>
+  )
+}
+
 export function NotFoundPage() {
   return (
     <>
       <PageHero
         label="404"
         title="That page moved out."
-        intro="The page you were looking for isn't here. Try the services, work or contact pages."
+        intro="The page you were looking for isn&rsquo;t here. Try the services, work or contact pages."
       />
       <section className="py-20 md:py-28">
         <Container>

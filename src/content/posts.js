@@ -32,7 +32,7 @@ export const posts = [
     excerpt:
       'A consistent launch is less about budget and more about sequencing, assets, and who does what.',
     image: images.postB,
-    alt: 'A corridor of saturated colour panels',
+    alt: 'A corridor of saturated color panels',
     body: [
       'A listing launch is a small project with a hard deadline. The teams that do it well are not spending more. They have decided what happens in what order, and who owns each step.',
       'We start two weeks out: confirm the story of the home, book photography, and write the headline and description before anyone touches social. One week out: landing page, email, and the paid campaign shell. Launch day: publish, email, and turn on paid. Day three: review what people are asking and adjust.',

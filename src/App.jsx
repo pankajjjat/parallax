@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
+import { StickyCta } from './components/Ui.jsx'
 import Home from './pages/Home.jsx'
 import {
   ServicesPage,
@@ -11,6 +12,8 @@ import {
   PostPage,
   CareersPage,
   ContactPage,
+  PrivacyPage,
+  TermsPage,
   NotFoundPage,
 } from './pages/Other.jsx'
 
@@ -25,6 +28,8 @@ const pages = {
   post: PostPage,
   careers: CareersPage,
   contact: ContactPage,
+  privacy: PrivacyPage,
+  terms: TermsPage,
 }
 
 export default function App({ page = 'home', slug = '' }) {
@@ -37,6 +42,7 @@ export default function App({ page = 'home', slug = '' }) {
         <Page slug={slug} />
       </main>
       <Footer />
+      <StickyCta />
     </>
   )
 }

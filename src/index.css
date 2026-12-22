@@ -119,7 +119,8 @@ dialog::backdrop {
   mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
 
-.marquee:hover .marquee-track {
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
   animation-play-state: paused;
 }
 

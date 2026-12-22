@@ -1,23 +1,8 @@
 import { useId } from 'react'
-import { founders, faqs } from '../content/index.js'
+import { faqs } from '../content/index.js'
 import { Container, SectionLabel, H2, ButtonLink } from './Ui.jsx'
 import Reveal from './Reveal.jsx'
 import Accordion from './Accordion.jsx'
-
-export function FoundersList({ className = '' }) {
-  return (
-    <div className={`grid gap-8 border-t border-ink/15 pt-8 sm:grid-cols-2 ${className}`}>
-      {founders.map((founder, index) => (
-        <Reveal key={founder.name} delay={index * 80}>
-          <p className="font-display text-2xl font-medium tracking-[-0.02em] md:text-3xl">
-            {founder.name}
-          </p>
-          <p className="mt-2 text-sm text-muted">{founder.role}</p>
-        </Reveal>
-      ))}
-    </div>
-  )
-}
 
 export function FaqSection({
   id = 'faq',
@@ -49,7 +34,7 @@ export function FaqSection({
             {showContact && (
               <Reveal delay={160}>
                 <ButtonLink href="/contact/" variant="outline" className="mt-8">
-                  Contact Us
+                  Contact us
                 </ButtonLink>
               </Reveal>
             )}

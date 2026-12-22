@@ -11,6 +11,7 @@
     <meta name="author" content="PARALLAX" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="PARALLAX Insights" href="/feed.xml" />
     <link rel="canonical" href="https://parallax.example/careers/" />
 
     <meta property="og:type" content="website" />
@@ -21,6 +22,8 @@
     <meta property="og:description" content="Open roles at Parallax, a small, senior marketing studio for real estate and mortgage clients." />
     <meta property="og:image" content="https://parallax.example/og/parallax.png" />
     <meta property="og:image:alt" content="The PARALLAX brand card: cream background, a vermilion accent, and the wordmark above a marketing headline" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Careers - Join the studio | PARALLAX" />
     <meta name="twitter:description" content="Open roles at Parallax, a small, senior marketing studio for real estate and mortgage clients." />
@@ -49,15 +52,30 @@
         "Mortgage marketing",
         "Brand strategy",
         "Media planning"
-      ],
-      "founder": [
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Careers",
+      "url": "https://parallax.example/careers/",
+      "isPartOf": {
+        "@id": "https://parallax.example/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "Person",
-          "name": "Kaushal Sharma"
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://parallax.example/"
         },
         {
-          "@type": "Person",
-          "name": "Pankaj Singh"
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://parallax.example/careers/"
         }
       ]
     }

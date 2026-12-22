@@ -3,7 +3,7 @@ import Reveal from '../components/Reveal.jsx'
 import Marquee from '../components/Marquee.jsx'
 import ParallaxImage from '../components/ParallaxImage.jsx'
 import Photo from '../components/Photo.jsx'
-import { FoundersList, FaqSection } from '../components/Sections.jsx'
+import { FaqSection } from '../components/Sections.jsx'
 import { ProcessDiagram } from '../components/Infographics.jsx'
 import {
   Container,
@@ -51,10 +51,10 @@ function Hero() {
           </p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/contact/">
-              Start Your Project <ArrowUpRight className="h-4 w-4" />
+              Start a project <ArrowUpRight className="h-4 w-4" />
             </ButtonLink>
             <ButtonLink href="/services/" variant="outlineLight">
-              Explore Our Services
+              Explore services
             </ButtonLink>
           </div>
         </div>
@@ -67,7 +67,7 @@ function Snapshot() {
   return (
     <section id="snapshot" aria-labelledby="snapshot-title" className="pt-20 md:pt-28">
       <Container>
-        <SectionLabel>The Studio</SectionLabel>
+        <SectionLabel>The studio</SectionLabel>
         <Reveal>
           <H2 id="snapshot-title" className="mt-5 max-w-4xl">
             Clear thinking. Bold creative. Marketing built to move business forward.
@@ -76,12 +76,10 @@ function Snapshot() {
         <Reveal delay={80}>
           <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted text-pretty md:text-base">
             Parallax is a strategy-led marketing and brand growth studio for real estate and
-            mortgage companies. We&rsquo;re founder-led and small on purpose, so the people you
-            meet are the people doing the work.
+            mortgage companies. We&rsquo;re small on purpose, so the people you meet are the
+            people doing the work.
           </p>
         </Reveal>
-
-        <FoundersList className="mt-12 md:mt-16" />
       </Container>
 
       <Marquee
@@ -98,7 +96,7 @@ function Approach() {
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div>
-            <SectionLabel>Our Approach</SectionLabel>
+            <SectionLabel>Our approach</SectionLabel>
             <Reveal>
               <H2 id="about-title" className="mt-5 max-w-xl">
                 Good marketing isn&rsquo;t louder. It&rsquo;s clearer.
@@ -208,7 +206,7 @@ function Offers() {
       <Container>
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
-            <SectionLabel>What We Offer</SectionLabel>
+            <SectionLabel>What we offer</SectionLabel>
             <Reveal>
               <H2 id="services-title" className="mt-5 max-w-3xl">
                 Everything your brand needs to move from potential to progress.
@@ -217,7 +215,7 @@ function Offers() {
           </div>
           <Reveal delay={100}>
             <ButtonLink href="/services/" variant="outline">
-              Explore All Services <ArrowRight className="h-4 w-4" />
+              Explore services <ArrowRight className="h-4 w-4" />
             </ButtonLink>
           </Reveal>
         </div>
@@ -225,11 +223,7 @@ function Offers() {
         <div className="mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-2">
           {services.map((service, index) => (
             <Reveal key={service.title} delay={(index % 2) * 100}>
-              <a
-                href={`/services/${service.slug}/`}
-                aria-labelledby={`offer-title-${index}`}
-                className="group block"
-              >
+              <div className="group relative">
                 <div className="overflow-hidden rounded-3xl bg-sand">
                   <Photo
                     src={service.image}
@@ -242,13 +236,15 @@ function Offers() {
                   />
                 </div>
                 <div className="mt-6 flex items-start justify-between gap-4">
-                  <h3
-                    id={`offer-title-${index}`}
-                    className="font-display text-2xl font-medium tracking-[-0.02em] md:text-3xl"
-                  >
-                    {service.title}
+                  <h3 className="font-display text-2xl font-medium tracking-[-0.02em] md:text-3xl">
+                    <a
+                      href={`/services/${service.slug}/`}
+                      className="after:absolute after:inset-0 after:content-['']"
+                    >
+                      {service.title}
+                    </a>
                   </h3>
-                  <span className="mt-1 font-display text-sm text-muted">
+                  <span className="mt-1 font-display text-sm text-muted" aria-hidden="true">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
@@ -263,11 +259,11 @@ function Offers() {
                     </li>
                   ))}
                 </ul>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium" aria-hidden="true">
                   View service
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
-              </a>
+              </div>
             </Reveal>
           ))}
         </div>
@@ -323,7 +319,7 @@ function CtaBanner() {
           </Reveal>
           <Reveal delay={240}>
             <ButtonLink href="/contact/" className="mt-8">
-              Start a Conversation <ArrowUpRight className="h-4 w-4" />
+              Start a project <ArrowUpRight className="h-4 w-4" />
             </ButtonLink>
           </Reveal>
         </div>

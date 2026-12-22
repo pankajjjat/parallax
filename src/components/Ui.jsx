@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 export function Container({ className = '', children }) {
   return (
     <div className={`mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 ${className}`}>
@@ -107,5 +109,44 @@ export function ButtonLink({ href, variant = 'primary', className = '', children
     <a href={href} className={`${buttonBase} ${buttonVariants[variant]} ${className}`} {...rest}>
       {children}
     </a>
+  )
+}
+
+// Short pages do not need it; on long mobile pages it appears after the hero
+// and steps aside near the footer so it never covers the legal links.
+export function StickyCta() {
+  const [show, setShow] = useState(false)
+
+  useEffect(() => {
+    if (window.location.pathname === '/contact/') return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const nearEnd =
+        window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 640
+      setShow(window.scrollY > 700 && !nearEnd)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  if (!show) return null
+
+  return (
+    <nav aria-label="Quick contact" className="fixed inset-x-3 bottom-3 z-40 lg:hidden">
+      <a
+        href="/contact/"
+        className="flex min-h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-ink shadow-lift"
+      >
+        Start a project
+      </a>
+    </nav>
   )
 }

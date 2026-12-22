@@ -106,7 +106,7 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 aria-current={isActive(link.href) ? 'location' : undefined}
-                className={`text-sm transition-colors duration-200 hover:text-ink ${
+                className={`inline-flex min-h-11 items-center text-sm transition-colors duration-200 hover:text-ink ${
                   isActive(link.href)
                     ? 'text-ink underline decoration-accent decoration-2 underline-offset-8'
                     : 'text-ink/70'
@@ -120,9 +120,9 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <a
               href="/contact/"
-              className="inline-flex rounded-full bg-accent px-4 py-2 text-xs font-medium text-ink transition-colors duration-300 hover:bg-ink hover:text-cream sm:px-5 sm:py-2.5 sm:text-sm"
+              className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-xs font-medium text-ink transition-colors duration-300 hover:bg-ink hover:text-cream sm:px-5 sm:text-sm"
             >
-              Start a Project
+              Start a project
             </a>
             <button
               type="button"
@@ -131,7 +131,7 @@ export default function Navbar() {
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
               onClick={() => setOpen((value) => !value)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 transition-colors duration-200 hover:border-ink lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 transition-colors duration-200 hover:border-ink lg:hidden"
             >
               {open ? <CloseIcon /> : <MenuIcon />}
             </button>
@@ -146,7 +146,7 @@ export default function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="border-t border-ink/10 bg-cream lg:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink/10 bg-cream lg:hidden"
         >
           <Container className="py-5">
             <nav aria-label="Mobile" className="flex flex-col">
@@ -167,9 +167,9 @@ export default function Navbar() {
             <a
               href="/contact/"
               onClick={() => setOpen(false)}
-              className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-medium text-ink"
+              className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-medium text-ink"
             >
-              Start a Project
+              Start a project
             </a>
           </Container>
         </div>

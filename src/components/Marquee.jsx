@@ -48,7 +48,7 @@ export default function Marquee({ items, className = '' }) {
           aria-pressed={paused}
           aria-label={paused ? 'Play scrolling text' : 'Pause scrolling text'}
           onClick={() => setPaused((value) => !value)}
-          className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-ink/20 bg-cream/90 text-ink/70 backdrop-blur transition-colors duration-200 hover:border-ink hover:text-ink motion-reduce:hidden"
+          className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-ink/20 bg-cream/90 text-ink/70 backdrop-blur transition-colors duration-200 hover:border-ink hover:text-ink motion-reduce:hidden"
         >
           {paused ? <PlayIcon /> : <PauseIcon />}
         </button>
