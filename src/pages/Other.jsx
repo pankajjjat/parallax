@@ -9,6 +9,7 @@ import {
   Check,
 } from '../components/Ui.jsx'
 import Reveal from '../components/Reveal.jsx'
+import SplitText from '../components/SplitText.jsx'
 import Photo from '../components/Photo.jsx'
 import { FaqSection } from '../components/Sections.jsx'
 import {
@@ -77,7 +78,7 @@ export function PageHero({ label, title, intro, crumbs, children }) {
         )}
         <SectionLabel>{label}</SectionLabel>
         <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,5.4vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.04em] text-balance">
-          {title}
+          <SplitText load delay={100} text={title} />
         </h1>
         {intro && (
           <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted text-pretty md:text-base">
@@ -116,8 +117,8 @@ function ProcessStrip() {
     <section className="py-20 md:py-28">
       <Container>
         <SectionLabel>How we work</SectionLabel>
-        <Reveal>
-          <H2 className="mt-5 max-w-3xl">
+        <Reveal variant="none">
+          <H2 split className="mt-5 max-w-3xl">
             A four-step framework designed to replace guesswork with progress.
           </H2>
         </Reveal>
@@ -152,11 +153,38 @@ export function ServicesPage() {
       />
       <section className="py-20 md:py-28">
         <Container>
-          <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+          <div className="flex flex-col gap-5 md:gap-8">
             {services.map((service, index) => (
-              <Reveal key={service.slug} delay={(index % 2) * 100}>
-                <a href={`/services/${service.slug}/`} className="group block">
-                  <div className="overflow-hidden rounded-3xl bg-sand">
+              <div
+                key={service.slug}
+                className="stack-card sticky"
+                style={{ top: `calc(5.5rem + ${index * 1.5}rem)` }}
+              >
+                <a
+                  href={`/services/${service.slug}/`}
+                  className="group grid overflow-hidden rounded-[1.75rem] border border-ink/10 bg-paper shadow-lift md:grid-cols-[1fr_1.05fr]"
+                >
+                  <div className="flex flex-col justify-between gap-8 p-6 md:p-10">
+                    <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                      <span>
+                        {String(index + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
+                      </span>
+                      <span className="text-accent-strong">{service.tags[0]}</span>
+                    </div>
+                    <div>
+                      <h2 className="font-display text-[clamp(1.7rem,2.6vw,2.6rem)] font-medium leading-none tracking-[-0.03em]">
+                        {service.title}
+                      </h2>
+                      <p className="mt-4 max-w-md text-sm leading-relaxed text-muted md:text-base">
+                        {service.short}
+                      </p>
+                      <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium">
+                        Explore service
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </div>
+                  <div className="order-first overflow-hidden bg-sand md:order-last">
                     <Photo
                       src={service.image}
                       alt={service.alt}
@@ -164,26 +192,11 @@ export function ServicesPage() {
                       sizes="(min-width: 768px) 50vw, 100vw"
                       width="1100"
                       height="825"
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] md:aspect-auto"
                     />
                   </div>
-                  <div className="mt-6 flex items-start justify-between gap-4">
-                    <h2 className="font-display text-2xl font-medium tracking-[-0.02em] md:text-3xl">
-                      {service.title}
-                    </h2>
-                    <span className="mt-1 font-display text-sm text-muted">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
-                    {service.short}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium">
-                    Explore service
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                  </span>
                 </a>
-              </Reveal>
+              </div>
             ))}
           </div>
         </Container>
@@ -194,8 +207,8 @@ export function ServicesPage() {
           <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start lg:gap-16">
             <div>
               <SectionLabel>The whole picture</SectionLabel>
-              <Reveal>
-                <H2 className="mt-5 max-w-md">One system, four ways in.</H2>
+              <Reveal variant="none">
+                <H2 split className="mt-5 max-w-md">One system, four ways in.</H2>
               </Reveal>
               <Reveal delay={80}>
                 <p className="mt-5 max-w-md text-sm leading-relaxed text-muted md:text-base">
@@ -218,8 +231,8 @@ export function ServicesPage() {
       <section className="py-20 md:py-28">
         <Container>
           <SectionLabel>Ways to work together</SectionLabel>
-          <Reveal>
-            <H2 className="mt-5 max-w-2xl">Scoped to the move you&rsquo;re making.</H2>
+          <Reveal variant="none">
+            <H2 split className="mt-5 max-w-2xl">Scoped to the move you&rsquo;re making.</H2>
           </Reveal>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {engagements.map((engagement, index) => (
@@ -431,7 +444,7 @@ export function WorkPage() {
         <Container>
           <div className="space-y-16 md:space-y-24">
             {work.map((project, index) => (
-              <Reveal key={project.slug}>
+              <Reveal key={project.slug} variant="clip">
                 <a
                   href={`/work/${project.slug}/`}
                   className="group grid items-center gap-8 lg:grid-cols-2 lg:gap-16"

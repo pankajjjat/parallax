@@ -27,6 +27,7 @@ function getObserver() {
 
 export default function Reveal({
   as: Tag = 'div',
+  variant = 'up',
   delay = 0,
   className = '',
   children,
@@ -58,7 +59,9 @@ export default function Reveal({
     <Tag
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
+      className={`reveal ${variant === 'up' ? '' : `reveal-${variant}`} ${
+        visible ? 'is-visible' : ''
+      } ${className}`}
       {...rest}
     >
       {children}

@@ -23,18 +23,39 @@
     U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/space-mono.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/space-mono-bold.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-cream: #f4efe5;
-  --color-paper: #fbf8f1;
-  --color-sand: #eae2d3;
-  --color-ink: #151311;
-  --color-muted: #6f675b;
+  --color-cream: #f3eee3;
+  --color-paper: #faf6ec;
+  --color-sand: #e8dfcd;
+  --color-ink: #131110;
+  --color-muted: #6c6458;
   --color-accent: #e8461f;
-  --color-accent-strong: #b5350f;
-  --color-accent-soft: #f6d7cd;
+  --color-accent-strong: #a5320d;
+  --color-accent-soft: #f5d6ca;
 
   --shadow-lift: 0 24px 50px -28px rgb(21 19 17 / 0.4);
   --animate-marquee: marquee 38s linear infinite;
@@ -108,6 +129,127 @@
   transform: none;
 }
 
+/* Masked wipe for headings: the line is uncovered from the baseline up. */
+.reveal-mask {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-mask.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Blur-in for cards and media. */
+.reveal-blur {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  filter: blur(10px);
+  transition:
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-blur.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* Observer-only wrapper: no visual change of its own. */
+.reveal-none {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Media wipe: the frame opens up as it enters. */
+.reveal-clip {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(12% 8% 12% 8%);
+  transition: clip-path 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-clip.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Word-by-word text reveal */
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.split-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.6em, 0);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-visible .split-word {
+  opacity: 1;
+  transform: none;
+}
+
+.split-load .split-word {
+  animation: intro-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Pinned manifesto: words light up as the section scrolls */
+.manifesto-word {
+  opacity: clamp(0.16, calc(var(--p, 1) * var(--n) - var(--i)), 1);
+  transition: opacity 160ms linear;
+}
+
+.manifesto-figure {
+  transform: scale(calc(0.96 + 0.04 * var(--p, 1)));
+  transform-origin: left center;
+}
+
+/* Hero copy rises once on load. */
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.intro {
+  opacity: 0;
+  animation: intro-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-1 { animation-delay: 60ms; }
+.intro-2 { animation-delay: 220ms; }
+.intro-3 { animation-delay: 380ms; }
+
+/* Hairline that draws in on hover. */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
 dialog::backdrop {
   background-color: rgb(21 19 17 / 0.6);
   backdrop-filter: blur(3px);
@@ -130,10 +272,22 @@ dialog::backdrop {
 }
 
 @media print {
-  .reveal {
+  .reveal,
+  .reveal-mask,
+  .reveal-blur,
+  .reveal-clip {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
     transition: none !important;
+  }
+
+  .split-word,
+  .manifesto-word {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 }
 
@@ -142,10 +296,46 @@ dialog::backdrop {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .reveal,
+  .reveal-mask,
+  .reveal-blur,
+  .reveal-clip {
     opacity: 1;
     transform: none;
+    clip-path: none;
+    filter: none;
     transition: none;
+  }
+
+  .split-word,
+  .manifesto-word {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+
+  .manifesto-figure {
+    transform: none;
+  }
+
+  .manifesto {
+    height: auto;
+  }
+
+  .manifesto > div {
+    position: static;
+    height: auto;
+    padding-block: 4rem;
+  }
+
+  .stack-card {
+    position: static;
+  }
+
+  .intro {
+    opacity: 1;
+    animation: none;
   }
 
   .marquee-track {

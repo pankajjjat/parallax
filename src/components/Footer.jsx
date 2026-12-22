@@ -65,7 +65,14 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-cream/15 pt-6 text-xs text-cream/50 sm:flex-row sm:items-center sm:justify-between">
+        <p
+          aria-hidden="true"
+          className="mt-14 select-none overflow-hidden pb-1 font-display text-[clamp(4.5rem,16.5vw,15rem)] font-semibold uppercase leading-[0.78] tracking-[-0.05em] text-cream/10 md:mt-20"
+        >
+          Parallax
+        </p>
+
+        <div className="mt-8 flex flex-col gap-2 border-t border-cream/15 pt-6 text-xs text-cream/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Parallax Studio. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-6">
             <a

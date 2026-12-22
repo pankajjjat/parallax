@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import Reveal from '../components/Reveal.jsx'
+import SplitText from '../components/SplitText.jsx'
 import Marquee from '../components/Marquee.jsx'
 import ParallaxImage from '../components/ParallaxImage.jsx'
 import Photo from '../components/Photo.jsx'
@@ -30,8 +31,8 @@ function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/25 to-ink/10" />
 
       <Container className="flex min-h-[calc(100svh-4rem)] flex-col justify-end pb-12 pt-28 text-cream md:min-h-[calc(100svh-5rem)] md:pb-16 md:pt-32">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-cream/75">
-          <span className="font-medium uppercase tracking-[0.12em] text-cream">PARALLAX</span>
+        <p className="intro intro-1 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-cream/70">
+          <span className="text-cream">PARALLAX</span>
           <span aria-hidden="true" className="h-px w-8 bg-cream/40" />
           <span>Real estate &amp; mortgage marketing</span>
         </p>
@@ -40,10 +41,10 @@ function Hero() {
           id="hero-title"
           className="mt-6 max-w-5xl font-display text-[clamp(2.9rem,7vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.045em] text-balance"
         >
-          Make Your Next Move Your Best One.
+          <SplitText load delay={160} text="Make Your Next Move Your Best One." />
         </h1>
 
-        <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div className="intro intro-3 mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <p className="max-w-xl text-sm leading-relaxed text-cream/80 text-pretty md:text-base">
             Parallax brings brand strategy, distinctive design, and performance-focused
             marketing together for real estate and mortgage teams that need to be trusted,
@@ -67,9 +68,9 @@ function Snapshot() {
   return (
     <section id="snapshot" aria-labelledby="snapshot-title" className="pt-20 md:pt-28">
       <Container>
-        <SectionLabel>The studio</SectionLabel>
-        <Reveal>
-          <H2 id="snapshot-title" className="mt-5 max-w-4xl">
+        <SectionLabel index="01">The studio</SectionLabel>
+        <Reveal variant="none">
+          <H2 id="snapshot-title" split className="mt-5 max-w-4xl">
             Clear thinking. Bold creative. Marketing built to move business forward.
           </H2>
         </Reveal>
@@ -96,9 +97,9 @@ function Approach() {
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div>
-            <SectionLabel>Our approach</SectionLabel>
-            <Reveal>
-              <H2 id="about-title" className="mt-5 max-w-xl">
+            <SectionLabel index="02">Our approach</SectionLabel>
+            <Reveal variant="none">
+              <H2 id="about-title" split className="mt-5 max-w-xl">
                 Good marketing isn&rsquo;t louder. It&rsquo;s clearer.
               </H2>
             </Reveal>
@@ -118,7 +119,7 @@ function Approach() {
           </div>
 
           <div>
-            <Reveal className="relative aspect-[5/4]">
+            <Reveal variant="clip" className="relative aspect-[5/4]">
               <div className="absolute right-0 top-0 w-[74%] overflow-hidden rounded-[2rem]">
                 <Photo
                   src={images.approachA}
@@ -154,24 +155,72 @@ function Approach() {
   )
 }
 
+const manifesto = 'A rate can be copied. Trust cannot.'
+
 function Manifesto() {
+  const ref = useRef(null)
+  const words = manifesto.split(' ')
+
+  // Sets --p (0..1) while the section is pinned; words light up from it in CSS.
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const rect = node.getBoundingClientRect()
+      const distance = rect.height - window.innerHeight
+      const progress = distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : 1
+      node.style.setProperty('--p', progress.toFixed(3))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
   return (
-    <section aria-labelledby="manifesto-title" className="py-16 md:py-24">
-      <Container>
-        <Reveal>
-          <figure className="max-w-4xl border-l-2 border-accent pl-6 md:pl-10">
+    <section
+      ref={ref}
+      aria-labelledby="manifesto-title"
+      className="manifesto relative h-[150vh]"
+      style={{ '--n': words.length }}
+    >
+      <div className="sticky top-16 flex h-[calc(100svh-4rem)] items-center md:top-20 md:h-[calc(100svh-5rem)]">
+        <Container className="w-full">
+          <SectionLabel index="03">Manifesto</SectionLabel>
+          <figure className="manifesto-figure mt-5 max-w-4xl border-l-2 border-accent pl-6 md:pl-10">
             <blockquote
               id="manifesto-title"
-              className="font-display text-[clamp(1.9rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-balance"
+              className="font-display text-[clamp(1.9rem,4.4vw,4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-balance"
             >
-              &ldquo;A rate can be copied. Trust cannot.&rdquo;
+              {words.map((word, index) => (
+                <Fragment key={`${word}-${index}`}>
+                  <span className="manifesto-word" style={{ '--i': index }}>
+                    {index === 0 ? '\u201C' : null}
+                    {word}
+                    {index === words.length - 1 ? '\u201D' : null}
+                  </span>
+                  {index < words.length - 1 ? ' ' : null}
+                </Fragment>
+              ))}
             </blockquote>
             <figcaption className="mt-5 text-sm text-muted">
               How we think about brand in lending and real estate.
             </figcaption>
           </figure>
-        </Reveal>
-      </Container>
+        </Container>
+      </div>
     </section>
   )
 }
@@ -180,9 +229,9 @@ function Method() {
   return (
     <section aria-labelledby="method-title" className="py-16 md:py-24">
       <Container>
-        <SectionLabel>How we work</SectionLabel>
-        <Reveal>
-          <H2 id="method-title" className="mt-5 max-w-3xl">
+        <SectionLabel index="04">How we work</SectionLabel>
+        <Reveal variant="none">
+          <H2 id="method-title" split className="mt-5 max-w-3xl">
             A practical four-step framework designed to replace guesswork with progress.
           </H2>
         </Reveal>
@@ -206,9 +255,9 @@ function Offers() {
       <Container>
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
-            <SectionLabel>What we offer</SectionLabel>
-            <Reveal>
-              <H2 id="services-title" className="mt-5 max-w-3xl">
+            <SectionLabel index="05">What we offer</SectionLabel>
+            <Reveal variant="none">
+              <H2 id="services-title" split className="mt-5 max-w-3xl">
                 Everything your brand needs to move from potential to progress.
               </H2>
             </Reveal>
@@ -222,7 +271,7 @@ function Offers() {
 
         <div className="mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-2">
           {services.map((service, index) => (
-            <Reveal key={service.title} delay={(index % 2) * 100}>
+            <Reveal key={service.title} variant="clip" delay={(index % 2) * 100}>
               <div className="group relative">
                 <div className="overflow-hidden rounded-3xl bg-sand">
                   <Photo
@@ -239,12 +288,12 @@ function Offers() {
                   <h3 className="font-display text-2xl font-medium tracking-[-0.02em] md:text-3xl">
                     <a
                       href={`/services/${service.slug}/`}
-                      className="after:absolute after:inset-0 after:content-['']"
+                      className="link-underline after:absolute after:inset-0 after:content-['']"
                     >
                       {service.title}
                     </a>
                   </h3>
-                  <span className="mt-1 font-display text-sm text-muted" aria-hidden="true">
+                  <span className="mt-1 font-mono text-xs text-muted" aria-hidden="true">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
@@ -294,9 +343,9 @@ function CtaBanner() {
       <Container className="py-24 md:py-32">
         <div className="max-w-3xl">
           <Reveal>
-            <SectionLabel tone="dark">Let&rsquo;s talk</SectionLabel>
+            <SectionLabel tone="dark" index="07">Let&rsquo;s talk</SectionLabel>
           </Reveal>
-          <Reveal delay={80}>
+          <Reveal variant="mask" delay={80}>
             <h2
               id="contact-title"
               className="mt-5 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1] tracking-[-0.04em] text-balance"
@@ -344,10 +393,11 @@ function Newsletter() {
         <div className="rounded-[2.5rem] border border-ink/15 bg-paper px-6 py-12 md:px-14 md:py-16">
           <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
             <div>
-              <SectionLabel>Newsletter</SectionLabel>
-              <Reveal>
+              <SectionLabel index="08">Newsletter</SectionLabel>
+              <Reveal variant="none">
                 <H2
                   id="newsletter-title"
+                  split
                   className="mt-4 max-w-lg text-[clamp(1.8rem,2.7vw,2.4rem)]"
                 >
                   Notes on real estate marketing, lending, and brand.
@@ -413,7 +463,7 @@ export default function Home() {
       <Manifesto />
       <Method />
       <Offers />
-      <FaqSection />
+      <FaqSection index="06" />
       <CtaBanner />
       <Newsletter />
     </>

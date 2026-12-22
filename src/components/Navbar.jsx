@@ -29,8 +29,30 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const toggleRef = useRef(null)
   const menuRef = useRef(null)
+  const barRef = useRef(null)
   const path = typeof window === 'undefined' ? '/' : window.location.pathname
   const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href))
+
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const progress = max > 0 ? window.scrollY / max : 0
+      if (barRef.current) barRef.current.style.transform = `scaleX(${progress.toFixed(3)})`
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -87,6 +109,11 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-cream/80 backdrop-blur-xl">
+      <span
+        ref={barRef}
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-[-1px] h-px origin-left scale-x-0 bg-accent"
+      />
       <Container>
         <div className="flex h-16 items-center justify-between gap-6 md:h-20">
           <a
@@ -106,12 +133,13 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 aria-current={isActive(link.href) ? 'location' : undefined}
-                className={`inline-flex min-h-11 items-center text-sm transition-colors duration-200 hover:text-ink ${
-                  isActive(link.href)
-                    ? 'text-ink underline decoration-accent decoration-2 underline-offset-8'
-                    : 'text-ink/70'
+                className={`inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors duration-200 hover:text-ink ${
+                  isActive(link.href) ? 'text-ink' : 'text-ink/60'
                 }`}
               >
+                {isActive(link.href) && (
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+                )}
                 {link.label}
               </a>
             ))}

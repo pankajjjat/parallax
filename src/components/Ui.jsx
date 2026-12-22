@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import SplitText from './SplitText.jsx'
 
 export function Container({ className = '', children }) {
   return (
@@ -8,25 +9,27 @@ export function Container({ className = '', children }) {
   )
 }
 
-export function SectionLabel({ tone = 'light', className = '', children }) {
+export function SectionLabel({ tone = 'light', index, className = '', children }) {
   return (
     <p
-      className={`text-sm font-medium ${
+      className={`flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] ${
         tone === 'dark' ? 'text-accent' : 'text-accent-strong'
       } ${className}`}
     >
-      {children}
+      {index && <span aria-hidden="true">{index}</span>}
+      <span aria-hidden="true" className="h-px w-7 bg-current opacity-50" />
+      <span>{children}</span>
     </p>
   )
 }
 
-export function H2({ id, className = '', children }) {
+export function H2({ id, split = false, className = '', children }) {
   return (
     <h2
       id={id}
-      className={`font-display text-[clamp(2.1rem,4.2vw,3.75rem)] font-medium leading-[1.03] tracking-[-0.035em] text-balance ${className}`}
+      className={`font-display text-[clamp(2.15rem,4.6vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.04em] text-balance ${className}`}
     >
-      {children}
+      {split && typeof children === 'string' ? <SplitText text={children} /> : children}
     </h2>
   )
 }

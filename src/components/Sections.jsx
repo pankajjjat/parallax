@@ -6,6 +6,7 @@ import Accordion from './Accordion.jsx'
 
 export function FaqSection({
   id = 'faq',
+  index,
   className = 'border-y border-ink/10 bg-sand/40 py-20 md:py-28',
   title = 'Frequently asked questions.',
   intro = 'Can\u2019t find what you\u2019re looking for? Ask us directly and we\u2019ll get back to you.',
@@ -18,8 +19,8 @@ export function FaqSection({
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
-            <SectionLabel>FAQ</SectionLabel>
-            <Reveal>
+            <SectionLabel index={index}>FAQ</SectionLabel>
+            <Reveal variant="mask">
               <H2 id={titleId} className="mt-5 max-w-md">
                 {title}
               </H2>
