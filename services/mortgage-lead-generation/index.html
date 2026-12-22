@@ -10,6 +10,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="author" content="PARALLAX" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href="https://parallax.example/services/mortgage-lead-generation/" />
 
     <meta property="og:type" content="website" />
@@ -18,49 +19,119 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Mortgage Lead Generation | PARALLAX" />
     <meta property="og:description" content="Reach the right borrowers with clear, useful messaging and a funnel built to turn interest into qualified conversations." />
-    <meta property="og:image" content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A PARALLAX team collaborating around a studio table" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&amp;fit=crop&amp;w=1200&amp;q=80&amp;h=630" />
+    <meta property="og:image:alt" content="A tablet with a hand-drawn letter A beside an orange design book" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Mortgage Lead Generation | PARALLAX" />
     <meta name="twitter:description" content="Reach the right borrowers with clear, useful messaging and a funnel built to turn interest into qualified conversations." />
-    <meta name="twitter:image" content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80" />
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&amp;fit=crop&amp;w=1200&amp;q=80&amp;h=630" />
+    <meta name="twitter:image:alt" content="A tablet with a hand-drawn letter A beside an orange design book" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
 
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": "https://parallax.example/#organization",
-  "name": "PARALLAX",
-  "description": "A strategy-led marketing and brand growth studio for real estate and mortgage companies.",
-  "url": "https://parallax.example/",
-  "logo": "https://parallax.example/favicon.svg",
-  "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&h=630&q=80",
-  "priceRange": "$$",
-  "areaServed": "Worldwide",
-  "knowsAbout": [
-    "Real estate marketing",
-    "Mortgage marketing",
-    "Brand strategy",
-    "Media planning"
-  ],
-  "founder": [
+  "@graph": [
     {
-      "@type": "Person",
-      "name": "Kaushal Sharma"
+      "@type": "ProfessionalService",
+      "@id": "https://parallax.example/#organization",
+      "name": "PARALLAX",
+      "description": "A strategy-led marketing and brand growth studio for real estate and mortgage companies.",
+      "url": "https://parallax.example/",
+      "logo": "https://parallax.example/favicon.svg",
+      "image": "https://parallax.example/og/parallax.png",
+      "priceRange": "$$",
+      "areaServed": "Worldwide",
+      "knowsAbout": [
+        "Real estate marketing",
+        "Mortgage marketing",
+        "Brand strategy",
+        "Media planning"
+      ],
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Kaushal Sharma"
+        },
+        {
+          "@type": "Person",
+          "name": "Pankaj Singh"
+        }
+      ]
     },
     {
-      "@type": "Person",
-      "name": "Pankaj Singh"
+      "@type": "Service",
+      "name": "Mortgage Lead Generation",
+      "description": "Reach the right borrowers with clear, useful messaging and a funnel built to turn interest into qualified conversations.",
+      "url": "https://parallax.example/services/mortgage-lead-generation/",
+      "serviceType": "Mortgage Lead Generation",
+      "provider": {
+        "@id": "https://parallax.example/#organization"
+      },
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Services",
+          "item": "https://parallax.example/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mortgage Lead Generation"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What kind of clients do you work with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Real estate teams and brokerages, mortgage lenders and bank mortgage departments, loan officers, and property developers. We focus on businesses that depend on trust and a steady flow of qualified leads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you understand mortgage marketing compliance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We build for your review process rather than around it: disclosures stay intact, claims are sourced, and creative goes through your legal, compliance, or MLO review before launch. We are marketers, not your compliance department, so final approval always stays with your team."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you support one project rather than an ongoing retainer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We scope focused engagements too, such as a brand refresh, a single development launch, a campaign plan, or a marketing audit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you measure success?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We agree on goals first, then track the numbers that matter to your business: qualified leads, cost per lead, appointment rate, applications, and conversion to closing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work with in-house marketing teams?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely. We can work alongside your marketing, sales, and lending teams, with responsibilities agreed at the start."
+          }
+        }
+      ]
     }
   ]
 }
@@ -69,7 +140,7 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div id="root" data-page="service" data-slug="mortgage-lead-generation"></div>
-    <noscript>parallax needs JavaScript enabled to display this page.</noscript>
+    <noscript>PARALLAX works best with JavaScript enabled. Every page is readable without it, but the interactive parts are not.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

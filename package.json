@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/generate-pages.mjs && vite",
-    "build": "node scripts/generate-pages.mjs && vite build",
+    "build": "node scripts/check.mjs && node scripts/generate-pages.mjs && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "pages": "node scripts/generate-pages.mjs"
+    "pages": "node scripts/generate-pages.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

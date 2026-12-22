@@ -9,13 +9,32 @@ import {
   Check,
 } from '../components/Ui.jsx'
 import Reveal from '../components/Reveal.jsx'
-import Accordion from '../components/Accordion.jsx'
-import { services, work, posts, roles, founders, values, process, faqs } from '../content.js'
+import Photo from '../components/Photo.jsx'
+import { FoundersList, FaqSection } from '../components/Sections.jsx'
+import { services, work, posts, roles, values, process, engagements } from '../content/index.js'
 
-export function PageHero({ label, title, intro, children }) {
+export function PageHero({ label, title, intro, crumbs, children }) {
   return (
     <section className="border-b border-ink/10 bg-sand/40 pb-16 pt-14 md:pb-20 md:pt-20">
       <Container>
+        {crumbs?.length > 0 && (
+          <nav aria-label="Breadcrumb" className="mb-5">
+            <ol className="flex flex-wrap items-center gap-2 text-xs text-muted">
+              {crumbs.map((crumb, index) => (
+                <li key={crumb.label} className="flex items-center gap-2">
+                  {index > 0 && <span aria-hidden="true">/</span>}
+                  {crumb.href ? (
+                    <a href={crumb.href} className="transition-colors hover:text-ink">
+                      {crumb.label}
+                    </a>
+                  ) : (
+                    <span aria-current="page">{crumb.label}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
         <SectionLabel>{label}</SectionLabel>
         <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,5.4vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.04em] text-balance">
           {title}
@@ -97,10 +116,13 @@ export function ServicesPage() {
               <Reveal key={service.slug} delay={(index % 2) * 100}>
                 <a href={`/services/${service.slug}/`} className="group block">
                   <div className="overflow-hidden rounded-3xl bg-sand">
-                    <img
+                    <Photo
                       src={service.image}
                       alt={service.alt}
-                      loading="lazy"
+                      widths={[600, 1100]}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      width="1100"
+                      height="825"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
@@ -128,6 +150,41 @@ export function ServicesPage() {
       <div className="border-y border-ink/10 bg-sand/40">
         <ProcessStrip />
       </div>
+
+      <section className="py-20 md:py-28">
+        <Container>
+          <SectionLabel>Ways to work together</SectionLabel>
+          <Reveal>
+            <H2 className="mt-5 max-w-2xl">Scoped to the move you&rsquo;re making.</H2>
+          </Reveal>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {engagements.map((engagement, index) => (
+              <Reveal key={engagement.title} delay={index * 80}>
+                <div className="h-full rounded-2xl border border-ink/15 p-6 md:p-8">
+                  <span className="font-display text-sm text-accent-strong">
+                    0{index + 1}
+                  </span>
+                  <h3 className="mt-6 font-display text-2xl font-medium tracking-[-0.02em]">
+                    {engagement.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{engagement.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted">
+            Every engagement is scoped in writing before it starts.{' '}
+            <a
+              href="/contact/"
+              className="text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-ink"
+            >
+              Tell us what you need
+            </a>{' '}
+            and we&rsquo;ll come back with a plan and a number.
+          </p>
+        </Container>
+      </section>
+
       <PageCta />
     </>
   )
@@ -140,7 +197,12 @@ export function ServiceDetailPage({ slug }) {
 
   return (
     <>
-      <PageHero label="Services" title={service.title} intro={service.intro}>
+      <PageHero
+        label="Services"
+        title={service.title}
+        intro={service.intro}
+        crumbs={[{ label: 'Services', href: '/services/' }, { label: service.title }]}
+      >
         <Reveal delay={140}>
           <ul className="mt-8 flex flex-wrap gap-2">
             {service.tags.map((tag) => (
@@ -170,10 +232,13 @@ export function ServiceDetailPage({ slug }) {
               </Reveal>
               <Reveal delay={140}>
                 <div className="mt-8 overflow-hidden rounded-3xl bg-sand">
-                  <img
+                  <Photo
                     src={service.image}
                     alt={service.alt}
-                    loading="lazy"
+                    widths={[600, 1100]}
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    width="1100"
+                    height="825"
                     className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
@@ -218,21 +283,13 @@ export function ServiceDetailPage({ slug }) {
         <ProcessStrip />
       </div>
 
-      <section className="py-20 md:py-28">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <div>
-              <SectionLabel>FAQ</SectionLabel>
-              <Reveal>
-                <H2 className="mt-5 max-w-md">The questions we hear most.</H2>
-              </Reveal>
-            </div>
-            <Reveal delay={100}>
-              <Accordion items={faqs} />
-            </Reveal>
-          </div>
-        </Container>
-      </section>
+      <FaqSection
+        id="service-faq"
+        title="The questions we hear most."
+        intro={false}
+        showContact={false}
+        className="py-20 md:py-28"
+      />
 
       <PageCta />
     </>
@@ -259,10 +316,13 @@ export function WorkPage() {
                   <div
                     className={`overflow-hidden rounded-3xl bg-sand ${index % 2 ? 'lg:order-2' : ''}`}
                   >
-                    <img
+                    <Photo
                       src={project.image}
                       alt={project.alt}
-                      loading="lazy"
+                      widths={[600, 1200]}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      width="1200"
+                      height="900"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
@@ -312,14 +372,23 @@ export function WorkDetailPage({ slug }) {
 
   return (
     <>
-      <PageHero label={`Work / ${project.client}`} title={project.title} intro={project.summary} />
+      <PageHero
+        label={`Work / ${project.client}`}
+        title={project.title}
+        intro={project.summary}
+        crumbs={[{ label: 'Work', href: '/work/' }, { label: project.client }]}
+      />
       <section className="py-20 md:py-28">
         <Container>
           <Reveal>
             <div className="overflow-hidden rounded-3xl bg-sand">
-              <img
+              <Photo
                 src={project.image}
                 alt={project.alt}
+                widths={[600, 1200]}
+                sizes="(min-width: 1440px) 1344px, 100vw"
+                width="1200"
+                height="675"
                 className="aspect-[16/9] w-full object-cover"
               />
             </div>
@@ -408,16 +477,7 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-16 grid gap-8 border-t border-ink/15 pt-10 sm:grid-cols-2">
-            {founders.map((founder, index) => (
-              <Reveal key={founder.name} delay={index * 80}>
-                <p className="font-display text-2xl font-medium tracking-[-0.02em] md:text-3xl">
-                  {founder.name}
-                </p>
-                <p className="mt-2 text-sm text-muted">{founder.role}</p>
-              </Reveal>
-            ))}
-          </div>
+          <FoundersList className="mt-16" />
         </Container>
       </section>
 
@@ -464,10 +524,13 @@ export function InsightsPage() {
                   className="group grid gap-5 border-b border-ink/15 py-8 md:grid-cols-[180px_1fr_auto] md:items-center md:gap-10 md:py-10"
                 >
                   <div className="overflow-hidden rounded-2xl bg-sand">
-                    <img
+                    <Photo
                       src={post.image}
                       alt={post.alt}
-                      loading="lazy"
+                      widths={[300, 900]}
+                      sizes="(min-width: 768px) 180px, 100vw"
+                      width="900"
+                      height="600"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] md:aspect-[3/2]"
                     />
                   </div>
@@ -505,7 +568,12 @@ export function PostPage({ slug }) {
 
   return (
     <>
-      <PageHero label={post.category} title={post.title} intro={post.excerpt}>
+      <PageHero
+        label={post.category}
+        title={post.title}
+        intro={post.excerpt}
+        crumbs={[{ label: 'Insights', href: '/insights/' }, { label: post.category }]}
+      >
         <p className="mt-6 flex flex-wrap items-center gap-3 text-xs text-muted">
           <time dateTime={post.date}>{post.date}</time>
           <span aria-hidden="true">·</span>
@@ -516,7 +584,15 @@ export function PostPage({ slug }) {
         <Container>
           <div className="mx-auto max-w-2xl">
             <div className="overflow-hidden rounded-3xl bg-sand">
-              <img src={post.image} alt={post.alt} className="aspect-[16/9] w-full object-cover" />
+              <Photo
+                src={post.image}
+                alt={post.alt}
+                widths={[600, 900]}
+                sizes="(min-width: 672px) 672px, 100vw"
+                width="900"
+                height="506"
+                className="aspect-[16/9] w-full object-cover"
+              />
             </div>
             <div className="mt-10 space-y-5 text-sm leading-relaxed text-ink/80 md:text-base">
               {post.body.map((paragraph) => (
@@ -558,7 +634,7 @@ export function CareersPage() {
               {roles.map((role) => (
                 <li key={role.title}>
                   <a
-                    href="/contact/"
+                    href={`/contact/?role=${encodeURIComponent(role.title)}`}
                     className="group flex items-start justify-between gap-6 border-b border-ink/15 py-6 md:py-7"
                   >
                     <div>
@@ -583,11 +659,17 @@ export function CareersPage() {
 
 export function ContactPage() {
   const [sent, setSent] = useState(false)
+  const [message, setMessage] = useState(() => {
+    if (typeof window === 'undefined') return ''
+    const role = new URLSearchParams(window.location.search).get('role')
+    return role ? `I'm interested in the ${role} role.` : ''
+  })
 
   function handleSubmit(event) {
     event.preventDefault()
     // shortcut: no backend yet; connect a form service before launch
     setSent(true)
+    setMessage('')
     event.currentTarget.reset()
   }
 
@@ -675,6 +757,8 @@ export function ContactPage() {
                   name="message"
                   rows={5}
                   required
+                  value={message}
+                  onChange={(event) => setMessage(event.target.value)}
                   className="mt-2 w-full rounded-2xl border border-ink/20 bg-paper px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-ink"
                   placeholder="A listing campaign, borrower leads, a brand refresh..."
                 />

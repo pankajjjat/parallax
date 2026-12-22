@@ -120,7 +120,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <a
               href="/contact/"
-              className="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-300 hover:bg-ink hover:text-cream sm:inline-flex"
+              className="inline-flex rounded-full bg-accent px-4 py-2 text-xs font-medium text-ink transition-colors duration-300 hover:bg-ink hover:text-cream sm:px-5 sm:py-2.5 sm:text-sm"
             >
               Start a Project
             </a>
@@ -128,7 +128,7 @@ export default function Navbar() {
               type="button"
               ref={toggleRef}
               aria-expanded={open}
-              aria-controls={open ? 'mobile-menu' : undefined}
+              aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
               onClick={() => setOpen((value) => !value)}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 transition-colors duration-200 hover:border-ink lg:hidden"
@@ -140,7 +140,14 @@ export default function Navbar() {
       </Container>
 
       {open && (
-        <div id="mobile-menu" ref={menuRef} className="border-t border-ink/10 bg-cream lg:hidden">
+        <div
+          id="mobile-menu"
+          ref={menuRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="border-t border-ink/10 bg-cream lg:hidden"
+        >
           <Container className="py-5">
             <nav aria-label="Mobile" className="flex flex-col">
               {links.map((link) => (
@@ -149,7 +156,9 @@ export default function Navbar() {
                   href={link.href}
                   aria-current={isActive(link.href) ? 'location' : undefined}
                   onClick={() => setOpen(false)}
-                  className="border-b border-ink/10 py-4 font-display text-2xl leading-none"
+                  className={`border-b border-ink/10 py-4 font-display text-2xl leading-none ${
+                    isActive(link.href) ? 'text-accent-strong' : ''
+                  }`}
                 >
                   {link.label}
                 </a>

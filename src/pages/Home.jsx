@@ -2,7 +2,8 @@ import { useState } from 'react'
 import Reveal from '../components/Reveal.jsx'
 import Marquee from '../components/Marquee.jsx'
 import ParallaxImage from '../components/ParallaxImage.jsx'
-import Accordion from '../components/Accordion.jsx'
+import Photo from '../components/Photo.jsx'
+import { FoundersList, FaqSection } from '../components/Sections.jsx'
 import {
   Container,
   SectionLabel,
@@ -11,21 +12,15 @@ import {
   ArrowUpRight,
   ArrowRight,
 } from '../components/Ui.jsx'
-import {
-  images,
-  founders,
-  marqueeItems,
-  process,
-  values,
-  services,
-  faqs,
-} from '../content.js'
+import { images, marqueeItems, services, srcSet } from '../content/index.js'
 
 function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-ink">
       <ParallaxImage
         src={images.hero}
+        srcSet={srcSet(images.hero, [800, 1600, 2000])}
+        sizes="100vw"
         alt=""
         fetchPriority="high"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
@@ -37,7 +32,7 @@ function Hero() {
         <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-cream/75">
           <span className="font-medium uppercase tracking-[0.12em] text-cream">PARALLAX</span>
           <span aria-hidden="true" className="h-px w-8 bg-cream/40" />
-          <span>Strategy. Creativity. Momentum.</span>
+          <span>Real estate &amp; mortgage marketing</span>
         </p>
 
         <h1
@@ -49,7 +44,7 @@ function Hero() {
 
         <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <p className="max-w-xl text-sm leading-relaxed text-cream/80 text-pretty md:text-base">
-            parallax brings brand strategy, distinctive design, and performance-focused
+            Parallax brings brand strategy, distinctive design, and performance-focused
             marketing together for real estate and mortgage teams that need to be trusted,
             remembered, and chosen.
           </p>
@@ -85,16 +80,7 @@ function Snapshot() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-8 border-t border-ink/15 pt-8 sm:grid-cols-2 md:mt-16">
-          {founders.map((founder, index) => (
-            <Reveal key={founder.name} delay={index * 80}>
-              <p className="font-display text-2xl font-medium tracking-[-0.02em] md:text-3xl">
-                {founder.name}
-              </p>
-              <p className="mt-2 text-sm text-muted">{founder.role}</p>
-            </Reveal>
-          ))}
-        </div>
+        <FoundersList className="mt-12 md:mt-16" />
       </Container>
 
       <Marquee
@@ -127,27 +113,33 @@ function Approach() {
             </Reveal>
             <Reveal delay={160}>
               <ButtonLink href="#values" variant="outline" className="mt-8">
-                Meet parallax <ArrowUpRight className="h-4 w-4" />
+                Meet Parallax <ArrowUpRight className="h-4 w-4" />
               </ButtonLink>
             </Reveal>
           </div>
 
           <div>
-            <Reveal className="relative aspect-[5/6]">
+            <Reveal className="relative aspect-[5/4]">
               <div className="absolute right-0 top-0 w-[74%] overflow-hidden rounded-[2rem]">
-                <img
+                <Photo
                   src={images.approachA}
                   alt="A strategist pinning printed research to a studio wall"
-                  loading="lazy"
-                  className="aspect-[4/5] w-full object-cover"
+                  widths={[450, 900]}
+                  sizes="(min-width: 1024px) 30vw, 74vw"
+                  width="900"
+                  height="675"
+                  className="aspect-[4/3] w-full object-cover"
                 />
               </div>
               <div className="absolute bottom-0 left-0 w-[60%] overflow-hidden rounded-[1.5rem] border-[6px] border-cream shadow-lift">
-                <img
+                <Photo
                   src={images.approachB}
                   alt="A bright studio interior with framed artwork and objects on display"
-                  loading="lazy"
-                  className="aspect-[4/5] w-full object-cover"
+                  widths={[400, 800]}
+                  sizes="(min-width: 1024px) 24vw, 60vw"
+                  width="800"
+                  height="600"
+                  className="aspect-[4/3] w-full object-cover"
                 />
               </div>
             </Reveal>
@@ -163,77 +155,23 @@ function Approach() {
   )
 }
 
-function Process() {
+function Manifesto() {
   return (
-    <section id="process" aria-labelledby="process-title" className="py-20 md:py-28">
+    <section aria-labelledby="manifesto-title" className="py-16 md:py-24">
       <Container>
-        <SectionLabel>Our Process</SectionLabel>
         <Reveal>
-          <H2 id="process-title" className="mt-5 max-w-4xl">
-            A practical four-step framework designed to replace guesswork with progress.
-          </H2>
+          <figure className="max-w-4xl border-l-2 border-accent pl-6 md:pl-10">
+            <blockquote
+              id="manifesto-title"
+              className="font-display text-[clamp(1.9rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.035em] text-balance"
+            >
+              &ldquo;A rate can be copied. Trust cannot.&rdquo;
+            </blockquote>
+            <figcaption className="mt-5 text-sm text-muted">
+              How we think about brand in lending and real estate.
+            </figcaption>
+          </figure>
         </Reveal>
-
-        <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-ink/15 bg-ink/15 sm:grid-cols-2 md:mt-16">
-          {process.map((step, index) => (
-            <Reveal key={step.title} delay={(index % 2) * 80} className="bg-cream">
-              <div className="group h-full p-7 transition-colors duration-300 hover:bg-sand/60 md:p-10">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="font-display text-sm font-medium text-accent-strong">
-                    0{index + 1}
-                  </span>
-                  <ArrowUpRight className="h-5 w-5 text-ink/30 transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-strong" />
-                </div>
-                <h3 className="mt-10 font-display text-2xl font-medium tracking-[-0.02em]">
-                  {step.title}
-                </h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{step.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-    </section>
-  )
-}
-
-function Values() {
-  return (
-    <section id="values" aria-labelledby="values-title" className="bg-ink py-20 text-cream md:py-28">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <div>
-            <SectionLabel tone="dark">Our Values</SectionLabel>
-            <Reveal>
-              <H2 id="values-title" className="mt-5 max-w-md">
-                Bold thinking, grounded in purpose.
-              </H2>
-            </Reveal>
-            <Reveal delay={80}>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-cream/65 md:text-base">
-                The principles that shape how we work with every client, on every project.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="grid gap-4">
-            {values.map((value, index) => (
-              <Reveal key={value.title} delay={index * 80}>
-                <div className="rounded-2xl border border-cream/15 p-6 transition-colors duration-300 hover:bg-cream/5 md:p-8">
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-display text-sm text-accent">0{index + 1}</span>
-                    <h3 className="font-display text-2xl font-medium tracking-[-0.02em]">
-                      {value.title}
-                    </h3>
-                  </div>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-cream/65">
-                    {value.text}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
       </Container>
     </section>
   )
@@ -268,10 +206,13 @@ function Offers() {
                 className="group block"
               >
                 <div className="overflow-hidden rounded-3xl bg-sand">
-                  <img
+                  <Photo
                     src={service.image}
                     alt={service.alt}
-                    loading="lazy"
+                    widths={[600, 1100]}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    width="1100"
+                    height="825"
                     className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
                 </div>
@@ -310,44 +251,6 @@ function Offers() {
   )
 }
 
-function Faq() {
-  return (
-    <section
-      id="faq"
-      aria-labelledby="faq-title"
-      className="border-y border-ink/10 bg-sand/40 py-20 md:py-28"
-    >
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <div>
-            <SectionLabel>FAQ</SectionLabel>
-            <Reveal>
-              <H2 id="faq-title" className="mt-5 max-w-md">
-                Frequently asked questions.
-              </H2>
-            </Reveal>
-            <Reveal delay={80}>
-              <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted md:text-base">
-                Can&rsquo;t find what you&rsquo;re looking for? Ask us directly and we&rsquo;ll get
-                back to you.
-              </p>
-            </Reveal>
-            <Reveal delay={160}>
-              <ButtonLink href="/contact/" variant="outline" className="mt-8">
-                Contact Us
-              </ButtonLink>
-            </Reveal>
-          </div>
-
-          <Reveal delay={100}>
-            <Accordion items={faqs} />
-          </Reveal>
-        </div>
-      </Container>
-    </section>
-  )
-}
-
 function CtaBanner() {
   return (
     <section
@@ -358,6 +261,8 @@ function CtaBanner() {
       <ParallaxImage
         speed={0.08}
         src={images.cta}
+        srcSet={srcSet(images.cta, [800, 1600, 2000])}
+        sizes="100vw"
         alt=""
         loading="lazy"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
@@ -461,7 +366,9 @@ function Newsletter() {
                   aria-live="polite"
                   className={`mt-3 text-sm text-accent-strong ${subscribed ? '' : 'sr-only'}`}
                 >
-                  {subscribed ? 'Thanks\u2014you\u2019re on the list.' : ''}
+                  {subscribed
+                    ? 'This demo form isn\u2019t connected yet, so nothing was sent. Signup goes live at launch.'
+                    : ''}
                 </p>
                 <p className="mt-3 text-xs leading-relaxed text-muted">
                   By subscribing, you agree to receive email updates. You can unsubscribe at any
@@ -479,15 +386,14 @@ function Newsletter() {
 export default function Home() {
   return (
     <>
-        <Hero />
-        <Snapshot />
-        <Approach />
-        <Process />
-        <Values />
-        <Offers />
-        <Faq />
-        <CtaBanner />
-        <Newsletter />
-          </>
+      <Hero />
+      <Snapshot />
+      <Approach />
+      <Manifesto />
+      <Offers />
+      <FaqSection />
+      <CtaBanner />
+      <Newsletter />
+    </>
   )
 }

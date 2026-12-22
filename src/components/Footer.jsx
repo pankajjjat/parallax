@@ -59,7 +59,7 @@ export default function Footer() {
               </span>
             </a>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/60">
-              parallax is a strategy-led marketing and brand growth studio helping businesses
+              Parallax is a strategy-led marketing and brand growth studio helping businesses
               connect clear thinking with creative execution.
             </p>
           </div>
@@ -81,7 +81,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-cream/15 pt-6 text-xs text-cream/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 parallax Studio. All rights reserved.</p>
+          <p>© 2026 Parallax Studio. All rights reserved.</p>
           <div className="flex gap-6">
             <button type="button" onClick={() => setLegal('privacy')} className="transition-colors duration-200 hover:text-cream">
               Privacy Policy

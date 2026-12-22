@@ -1,5 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
 
+// One observer for every Reveal on the page.
+const handlers = new Map()
+let observer = null
+
+function getObserver() {
+  if (observer) return observer
+  observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const handler = handlers.get(entry.target)
+        if (!handler) continue
+        if (entry.isIntersecting) {
+          handler.show()
+          handlers.delete(entry.target)
+          observer.unobserve(entry.target)
+        } else {
+          handler.hide()
+        }
+      }
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -48px 0px' },
+  )
+  return observer
+}
+
 export default function Reveal({
   as: Tag = 'div',
   delay = 0,
@@ -8,30 +33,25 @@ export default function Reveal({
   ...rest
 }) {
   const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
+  // Visible by default: content must survive without JS, in print, and for crawlers.
+  const [visible, setVisible] = useState(true)
 
   useEffect(() => {
     const node = ref.current
     if (!node) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (typeof IntersectionObserver === 'undefined') return
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced || typeof IntersectionObserver === 'undefined') {
-      setVisible(true)
-      return
+    const io = getObserver()
+    handlers.set(node, {
+      show: () => setVisible(true),
+      hide: () => setVisible(false),
+    })
+    io.observe(node)
+    return () => {
+      handlers.delete(node)
+      io.unobserve(node)
     }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -48px 0px' },
-    )
-
-    observer.observe(node)
-    return () => observer.disconnect()
   }, [])
 
   return (

@@ -1,112 +1,162 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { services, work, posts } from '../src/content.js'
+import { routes } from './routes.mjs'
+import { services, work, posts, images, faqs, founders, srcSet } from '../src/content/index.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const ORIGIN = 'https://parallax.example'
-const OG_IMAGE =
-  'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&h=630&q=80'
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2000&q=80'
+const ORIGIN = (process.env.SITE_ORIGIN ?? 'https://parallax.example').replace(/\/$/, '')
+const OG_IMAGE = `${ORIGIN}/og/parallax.png`
+const HERO_IMAGE = images.hero
+const BRAND_ALT =
+  'The PARALLAX brand card: cream background, a vermilion accent, and the wordmark above a marketing headline'
 
-const esc = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-
-const routes = [
-  {
-    path: '/',
-    page: 'home',
-    title: 'PARALLAX - Marketing for real estate & mortgage brands',
-    description:
-      'Strategy-led marketing for real estate and mortgage teams: brand strategy, design, and campaigns that earn trust and generate qualified leads.',
-    preloadHero: true,
-  },
-  {
-    path: '/services/',
-    page: 'services',
-    title: 'Services - Real estate and mortgage marketing | PARALLAX',
-    description:
-      'Real estate marketing, mortgage lead generation, brand and trust, and media planning for property and lending teams.',
-  },
-  ...services.map((service) => ({
-    path: `/services/${service.slug}/`,
-    page: 'service',
-    slug: service.slug,
-    title: `${service.title} | PARALLAX`,
-    description: service.short,
-  })),
-  {
-    path: '/work/',
-    page: 'work',
-    title: 'Work - Case studies | PARALLAX',
-    description:
-      'Selected marketing work with real estate brokerages and mortgage teams, described honestly.',
-  },
-  ...work.map((project) => ({
-    path: `/work/${project.slug}/`,
-    page: 'work-item',
-    slug: project.slug,
-    title: `${project.title} - ${project.client} | PARALLAX`,
-    description: project.summary,
-  })),
-  {
-    path: '/about/',
-    page: 'about',
-    title: 'About - Founder-led marketing studio | PARALLAX',
-    description:
-      'Parallax is a strategy-led marketing and brand growth studio for real estate and mortgage companies, founded by Kaushal Sharma and Pankaj Singh.',
-  },
-  {
-    path: '/insights/',
-    page: 'insights',
-    title: 'Insights - Real estate and mortgage marketing notes | PARALLAX',
-    description:
-      'Short, practical notes on property and lending marketing from the Parallax studio.',
-  },
-  ...posts.map((post) => ({
-    path: `/insights/${post.slug}/`,
-    page: 'post',
-    slug: post.slug,
-    title: `${post.title} | PARALLAX`,
-    description: post.excerpt,
-  })),
-  {
-    path: '/careers/',
-    page: 'careers',
-    title: 'Careers - Join the studio | PARALLAX',
-    description:
-      'Open roles at Parallax, a small, senior marketing studio for real estate and mortgage clients.',
-  },
-  {
-    path: '/contact/',
-    page: 'contact',
-    title: 'Contact - Start a project | PARALLAX',
-    description:
-      'Tell us about your market, your team, and the challenge. Parallax works with real estate and mortgage companies.',
-  },
-]
+const esc = (value) =>
+  String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 const organization = {
-  '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   '@id': `${ORIGIN}/#organization`,
   name: 'PARALLAX',
-  description: 'A strategy-led marketing and brand growth studio for real estate and mortgage companies.',
+  description:
+    'A strategy-led marketing and brand growth studio for real estate and mortgage companies.',
   url: `${ORIGIN}/`,
   logo: `${ORIGIN}/favicon.svg`,
   image: OG_IMAGE,
   priceRange: '$$',
   areaServed: 'Worldwide',
   knowsAbout: ['Real estate marketing', 'Mortgage marketing', 'Brand strategy', 'Media planning'],
-  founder: [
-    { '@type': 'Person', name: 'Kaushal Sharma' },
-    { '@type': 'Person', name: 'Pankaj Singh' },
-  ],
+  founder: founders.map((founder) => ({ '@type': 'Person', name: founder.name })),
 }
 
-function shell({ path, page, slug = '', title, description, preloadHero = false }) {
+const website = {
+  '@type': 'WebSite',
+  '@id': `${ORIGIN}/#website`,
+  url: `${ORIGIN}/`,
+  name: 'PARALLAX',
+  publisher: { '@id': `${ORIGIN}/#organization` },
+}
+
+const breadcrumb = (items) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, url], index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name,
+    ...(url ? { item: url } : {}),
+  })),
+})
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+}
+
+const publisher = { '@id': `${ORIGIN}/#organization` }
+
+function pageSchema(route) {
+  const url = `${ORIGIN}${route.path}`
+
+  switch (route.page) {
+    case 'home':
+      return [website, faqSchema]
+    case 'service': {
+      const service = services.find((item) => item.slug === route.slug)
+      if (!service) return []
+      return [
+        {
+          '@type': 'Service',
+          name: service.title,
+          description: service.short,
+          url,
+          serviceType: service.title,
+          provider: publisher,
+          areaServed: 'Worldwide',
+        },
+        breadcrumb([['Services', `${ORIGIN}/services/`], [service.title]]),
+        faqSchema,
+      ]
+    }
+    case 'work-item': {
+      const project = work.find((item) => item.slug === route.slug)
+      if (!project) return []
+      return [
+        {
+          '@type': 'Article',
+          headline: project.title,
+          description: project.summary,
+          url,
+          image: project.image,
+          about: project.client,
+          author: publisher,
+          publisher,
+          mainEntityOfPage: url,
+        },
+        breadcrumb([['Work', `${ORIGIN}/work/`], [project.client]]),
+      ]
+    }
+    case 'post': {
+      const post = posts.find((item) => item.slug === route.slug)
+      if (!post) return []
+      return [
+        {
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.excerpt,
+          url,
+          image: post.image,
+          datePublished: post.date,
+          author: publisher,
+          publisher,
+          mainEntityOfPage: url,
+        },
+        breadcrumb([['Insights', `${ORIGIN}/insights/`], [post.title]]),
+      ]
+    }
+    case 'insights':
+      return [{ '@type': 'Blog', name: 'PARALLAX Insights', url, publisher }]
+    case 'about':
+      return [{ '@type': 'AboutPage', url, about: publisher }]
+    case 'contact':
+      return [{ '@type': 'ContactPage', url }]
+    default:
+      return []
+  }
+}
+
+const ogFrom = (url) => {
+  const parsed = new URL(url)
+  parsed.searchParams.set('w', '1200')
+  parsed.searchParams.set('h', '630')
+  parsed.searchParams.set('fit', 'crop')
+  return parsed.toString()
+}
+
+function shell(route) {
+  const {
+    path,
+    page,
+    slug = '',
+    title,
+    description,
+    preloadHero = false,
+    noindex = false,
+    image,
+    imageAlt,
+  } = route
   const canonical = `${ORIGIN}${path}`
   const slugAttr = slug ? ` data-slug="${slug}"` : ''
+  const ogImage = image ? ogFrom(image) : OG_IMAGE
+  const ogAlt = imageAlt ?? BRAND_ALT
+  const ogType = page === 'post' ? 'article' : 'website'
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [organization, ...pageSchema(route)],
+  }
 
   return `<!doctype html>
 <html lang="en">
@@ -117,42 +167,36 @@ function shell({ path, page, slug = '', title, description, preloadHero = false 
     <meta name="description" content="${esc(description)}" />
     <meta name="theme-color" content="#f4efe5" />
     <meta name="color-scheme" content="light" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow'}" />
     <meta name="author" content="PARALLAX" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href="${canonical}" />
-
-    <meta property="og:type" content="website" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+${noindex ? '' : `    <link rel="canonical" href="${canonical}" />\n`}
+    <meta property="og:type" content="${ogType}" />
     <meta property="og:site_name" content="PARALLAX" />
     <meta property="og:url" content="${canonical}" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
-    <meta property="og:image" content="${OG_IMAGE.replace(/&/g, '&amp;')}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A PARALLAX team collaborating around a studio table" />
+    <meta property="og:image" content="${esc(ogImage)}" />
+    <meta property="og:image:alt" content="${esc(ogAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
-    <meta name="twitter:image" content="${OG_IMAGE.replace(/&/g, '&amp;')}" />
+    <meta name="twitter:image" content="${esc(ogImage)}" />
+    <meta name="twitter:image:alt" content="${esc(ogAlt)}" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
-${preloadHero ? `    <link rel="preload" as="image" fetchpriority="high" href="${HERO_IMAGE.replace(/&/g, '&amp;')}" />\n` : ''}    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
-
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+${preloadHero ? `    <link rel="preload" as="image" fetchpriority="high" href="${esc(HERO_IMAGE)}" imagesrcset="${esc(srcSet(HERO_IMAGE, [800, 1600, 2000]))}" imagesizes="100vw" />\n` : ''}
     <script type="application/ld+json">
-${JSON.stringify(organization, null, 2)}
+${JSON.stringify(graph, null, 2)}
     </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div id="root" data-page="${page}"${slugAttr}></div>
-    <noscript>parallax needs JavaScript enabled to display this page.</noscript>
+    <noscript>PARALLAX works best with JavaScript enabled. Every page is readable without it, but the interactive parts are not.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
@@ -160,24 +204,29 @@ ${JSON.stringify(organization, null, 2)}
 }
 
 for (const route of routes) {
-  const target = join(root, route.path, 'index.html')
+  const target = route.path.endsWith('.html')
+    ? join(root, route.path)
+    : join(root, route.path, 'index.html')
   mkdirSync(dirname(target), { recursive: true })
   writeFileSync(target, shell(route))
 }
 
-const today = new Date().toISOString().slice(0, 10)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes
+  .filter((route) => !route.noindex)
   .map(
     (route) => `  <url>
     <loc>${ORIGIN}${route.path}</loc>
-    <lastmod>${today}</lastmod>
   </url>`,
   )
   .join('\n')}
 </urlset>
 `
 writeFileSync(join(root, 'public/sitemap.xml'), sitemap)
+writeFileSync(
+  join(root, 'public/robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`,
+)
 
-console.log(`Generated ${routes.length} pages and the sitemap.`)
+console.log(`Generated ${routes.length} pages, the sitemap and robots.txt.`)
