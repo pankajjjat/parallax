@@ -17,6 +17,15 @@ export const work = [
       { value: '1.4x', label: 'open house attendance' },
       { value: '3', label: 'campaign templates in use' },
     ],
+    timeline: 'Six weeks to build, then three weeks per listing',
+    whatWeDid: [
+      'Wrote a one-page launch checklist with owners and deadlines',
+      'Built a flexible listing template the team could update without a designer',
+      'Set up a small paid media playbook for each launch',
+      'Created a weekly five-minute report the whole team could read',
+    ],
+    lesson:
+      'The template mattered less than the checklist. Once people knew who did what and when, the work stopped waiting on one person.',
     image: images.workA,
     alt: 'A sketchbook of early identity drawings with a pencil',
   },
@@ -36,6 +45,15 @@ export const work = [
       { value: '9 min', label: 'average first response' },
       { value: '4', label: 'loan officers on one dashboard' },
     ],
+    timeline: 'Eight weeks, plus a monthly review',
+    whatWeDid: [
+      'Rewrote the inquiry experience around three useful questions',
+      'Added a simple lead score with an owner and a next action',
+      'Trained the loan officers on a shared follow-up standard',
+      'Set up a dashboard the team could read in one screen',
+    ],
+    lesson:
+      'A shorter form and a clear owner did more than another lead source. The team was not short on leads; it was short on a shared next step.',
     image: images.workB,
     alt: 'A team planning around a whiteboard in a bright studio',
   },

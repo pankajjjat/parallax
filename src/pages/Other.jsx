@@ -11,7 +11,37 @@ import {
 import Reveal from '../components/Reveal.jsx'
 import Photo from '../components/Photo.jsx'
 import { FoundersList, FaqSection } from '../components/Sections.jsx'
+import {
+  JourneyDiagram,
+  MeasurementChain,
+  ServiceMap,
+  Timeline,
+  TrustLadder,
+} from '../components/Infographics.jsx'
 import { services, work, posts, roles, values, process, engagements } from '../content/index.js'
+
+const diagramCopy = {
+  buyer: {
+    label: 'The path',
+    title: 'Where this work shows up.',
+    text: 'A listing campaign is not one audience. The buyer, the seller, and the neighbor who will sell next year are all watching. Each stage below has a different job, and a different number that tells you whether it is working.',
+  },
+  borrower: {
+    label: 'The path',
+    title: 'Where this work shows up.',
+    text: 'Borrowers do not move in a straight line. The job is to make each step easier than the last, and to hand off with enough context that the first call is useful.',
+  },
+  trust: {
+    label: 'The layers',
+    title: 'What people actually mean by trust.',
+    text: 'Trust is not a tagline. It is what survives when someone compares you with two other options, on a bad day, with a deadline.',
+  },
+  measurement: {
+    label: 'The chain',
+    title: 'What we agree to measure.',
+    text: 'If the report cannot answer the last question, it is not a report yet. We define each box with you before the first dollar is spent.',
+  },
+}
 
 export function PageHero({ label, title, intro, crumbs, children }) {
   return (
@@ -147,6 +177,29 @@ export function ServicesPage() {
           </div>
         </Container>
       </section>
+
+      <section className="pb-20 md:pb-28">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start lg:gap-16">
+            <div>
+              <SectionLabel>The whole picture</SectionLabel>
+              <Reveal>
+                <H2 className="mt-5 max-w-md">One system, four ways in.</H2>
+              </Reveal>
+              <Reveal delay={80}>
+                <p className="mt-5 max-w-md text-sm leading-relaxed text-muted md:text-base">
+                  Brand makes demand cheaper. Demand gives the brand something to prove. Media
+                  tells you which part is working. We can run one layer or all of them.
+                </p>
+              </Reveal>
+            </div>
+            <Reveal delay={120}>
+              <ServiceMap />
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
       <div className="border-y border-ink/10 bg-sand/40">
         <ProcessStrip />
       </div>
@@ -194,6 +247,8 @@ export function ServiceDetailPage({ slug }) {
   const service = services.find((item) => item.slug === slug)
 
   if (!service) return <NotFoundPage />
+
+  const copy = diagramCopy[service.diagram] ?? diagramCopy.buyer
 
   return (
     <>
@@ -248,6 +303,22 @@ export function ServiceDetailPage({ slug }) {
             <div>
               <Reveal>
                 <h2 className="font-display text-2xl font-medium tracking-[-0.02em]">
+                  Who it&rsquo;s for
+                </h2>
+              </Reveal>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {service.forWho.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-ink/15 px-3 py-1 text-xs text-ink/70"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <Reveal className="mt-12">
+                <h2 className="font-display text-2xl font-medium tracking-[-0.02em]">
                   What&rsquo;s included
                 </h2>
               </Reveal>
@@ -274,7 +345,47 @@ export function ServiceDetailPage({ slug }) {
                   </Reveal>
                 ))}
               </ul>
+
+              <Reveal>
+                <h2 className="mt-12 font-display text-2xl font-medium tracking-[-0.02em]">
+                  How we measure it
+                </h2>
+              </Reveal>
+              <dl className="mt-6">
+                {service.kpis.map((kpi) => (
+                  <div key={kpi.label} className="border-t border-ink/15 py-4 last:border-b">
+                    <dt className="font-display text-lg font-medium tracking-[-0.02em]">
+                      {kpi.label}
+                    </dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-muted">{kpi.text}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-20 md:py-28">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
+            <div>
+              <SectionLabel>{copy.label}</SectionLabel>
+              <Reveal>
+                <H2 className="mt-5 max-w-md">{copy.title}</H2>
+              </Reveal>
+              <Reveal delay={80}>
+                <p className="mt-5 max-w-md text-sm leading-relaxed text-muted md:text-base">
+                  {copy.text}
+                </p>
+              </Reveal>
+            </div>
+            <Reveal delay={120}>
+              {service.diagram === 'buyer' && <JourneyDiagram variant="buyer" />}
+              {service.diagram === 'borrower' && <JourneyDiagram variant="borrower" />}
+              {service.diagram === 'trust' && <TrustLadder />}
+              {service.diagram === 'measurement' && <MeasurementChain />}
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -433,6 +544,33 @@ export function WorkDetailPage({ slug }) {
                   {project.approach}
                 </p>
               </div>
+              <div>
+                <h2 className="font-display text-2xl font-medium tracking-[-0.02em]">
+                  What we did
+                </h2>
+                <ul className="mt-4 space-y-3">
+                  {project.whatWeDid.map((item) => (
+                    <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted md:text-base">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-accent" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h2 className="font-display text-2xl font-medium tracking-[-0.02em]">Timeline</h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
+                  {project.timeline}
+                </p>
+              </div>
+              <blockquote className="border-l-2 border-accent pl-5">
+                <p className="font-display text-xl font-medium leading-snug tracking-[-0.02em]">
+                  &ldquo;{project.lesson}&rdquo;
+                </p>
+                <footer className="mt-2 text-xs uppercase tracking-[0.12em] text-muted">
+                  What we learned
+                </footer>
+              </blockquote>
               <p className="text-xs text-muted">
                 Client details and figures are demo content for this template. Replace them with
                 approved results before publishing.
@@ -500,7 +638,87 @@ export function AboutPage() {
         </Container>
       </section>
 
-      <ProcessStrip />
+      <section className="py-20 md:py-28">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
+            <div>
+              <SectionLabel>Working together</SectionLabel>
+              <Reveal>
+                <H2 className="mt-5 max-w-md">What the first engagement looks like.</H2>
+              </Reveal>
+              <Reveal delay={80}>
+                <p className="mt-5 max-w-md text-sm leading-relaxed text-muted md:text-base">
+                  No mystery phase. You should always know what we are doing, what it costs, and
+                  what would make us change the plan.
+                </p>
+              </Reveal>
+            </div>
+            <Reveal delay={120}>
+              <Timeline
+                label="A typical first eight weeks"
+                caption="Projects vary. The sequence and the honesty about what we find do not."
+                phases={[
+                  {
+                    period: 'Weeks 1-2',
+                    title: 'Access and listening',
+                    text: 'Accounts, data, sales calls, and the last year of reports. We look for the gap between what the team believes and what the numbers show.',
+                  },
+                  {
+                    period: 'Weeks 3-4',
+                    title: 'Position and plan',
+                    text: 'One clear position, a channel priority, and a plan your team and review process can support.',
+                  },
+                  {
+                    period: 'Weeks 5-8',
+                    title: 'Build and launch',
+                    text: 'Campaigns, creative, landing pages, and the reporting that tells us whether any of it worked.',
+                  },
+                  {
+                    period: 'Ongoing',
+                    title: 'Measure and adjust',
+                    text: 'A monthly review of lead quality and pipeline, and a quarterly reset as rates, listings, and the market move.',
+                  },
+                ]}
+              />
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-ink/10 py-20 md:py-28">
+        <Container>
+          <SectionLabel>Plain limits</SectionLabel>
+          <Reveal>
+            <H2 className="mt-5 max-w-2xl">What we don&rsquo;t do.</H2>
+          </Reveal>
+          <dl className="mt-10 grid gap-8 md:grid-cols-3">
+            {[
+              {
+                title: 'Guarantee lead counts',
+                text: 'We agree on a target and tell you the truth about it. Anyone who guarantees a number is guessing or hiding the conditions.',
+              },
+              {
+                title: 'Replace your compliance team',
+                text: 'We build for their review: disclosures intact, claims sourced, approval part of the plan.',
+              },
+              {
+                title: 'Hide a number in a dashboard',
+                text: 'Every report ends with a decision: keep, change, or stop.',
+              },
+            ].map((item, index) => (
+              <Reveal key={item.title} delay={index * 80}>
+                <div className="border-t border-ink/15 pt-5">
+                  <dt className="font-display text-xl font-medium tracking-[-0.02em]">
+                    {item.title}
+                  </dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-muted">{item.text}</dd>
+                </div>
+              </Reveal>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
       <PageCta />
     </>
   )
@@ -594,10 +812,54 @@ export function PostPage({ slug }) {
                 className="aspect-[16/9] w-full object-cover"
               />
             </div>
+            {post.takeaways?.length > 0 && (
+              <aside className="mt-8 rounded-2xl border border-ink/15 bg-paper p-5 md:p-6">
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent-strong">
+                  The short version
+                </p>
+                <ul className="mt-4 space-y-2">
+                  {post.takeaways.map((item) => (
+                    <li
+                      key={item}
+                      className="flex gap-3 text-sm leading-relaxed text-ink/80"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            )}
             <div className="mt-10 space-y-5 text-sm leading-relaxed text-ink/80 md:text-base">
               {post.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+            </div>
+            <div className="mt-12 border-t border-ink/15 pt-8">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                More notes
+              </p>
+              <ul className="mt-4 space-y-3">
+                {posts
+                  .filter((item) => item.slug !== post.slug)
+                  .slice(0, 2)
+                  .map((item) => (
+                    <li key={item.slug}>
+                      <a
+                        href={`/insights/${item.slug}/`}
+                        className="group flex items-baseline justify-between gap-4"
+                      >
+                        <span className="font-display text-lg font-medium transition-colors group-hover:text-accent-strong">
+                          {item.title}
+                        </span>
+                        <span className="shrink-0 text-xs text-muted">{item.read}</span>
+                      </a>
+                    </li>
+                  ))}
+              </ul>
             </div>
             <a
               href="/insights/"
@@ -627,7 +889,7 @@ export function CareersPage() {
             <div>
               <SectionLabel>Open roles</SectionLabel>
               <Reveal>
-                <H2 className="mt-5 max-w-md">Two ways to join the studio.</H2>
+                <H2 className="mt-5 max-w-md">Three ways to join the studio.</H2>
               </Reveal>
             </div>
             <ul className="border-t border-ink/15">
@@ -652,6 +914,89 @@ export function CareersPage() {
           </div>
         </Container>
       </section>
+
+      <section className="py-20 md:py-28">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div>
+              <SectionLabel>Life here</SectionLabel>
+              <Reveal>
+                <H2 className="mt-5 max-w-md">Small team, real ownership.</H2>
+              </Reveal>
+            </div>
+            <div className="space-y-5 text-sm leading-relaxed text-muted md:text-base">
+              <Reveal>
+                <p>
+                  You would be one of a few people, working directly with clients in real estate
+                  and mortgage. That means real ownership, a short line to decisions, and the
+                  occasional unglamorous task.
+                </p>
+              </Reveal>
+              <Reveal delay={80}>
+                <p>
+                  We write things down, review work honestly, and expect people to say when
+                  something is not working. We are remote-friendly and serious about focus time.
+                </p>
+              </Reveal>
+              <Reveal delay={160}>
+                <p>
+                  This is not for everyone. If you want a big team, a narrow task, or a polished
+                  process for everything, it will feel small. If you want to see the whole
+                  problem, it will feel big in the right way.
+                </p>
+              </Reveal>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-ink/10 py-20 md:py-28">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
+            <div>
+              <SectionLabel>How we hire</SectionLabel>
+              <Reveal>
+                <H2 className="mt-5 max-w-md">Four steps, no trick questions.</H2>
+              </Reveal>
+              <Reveal delay={80}>
+                <p className="mt-5 max-w-md text-sm leading-relaxed text-muted md:text-base">
+                  We read every note. If the fit is not there, you will hear that from a person,
+                  not a form letter.
+                </p>
+              </Reveal>
+            </div>
+            <Reveal delay={120}>
+              <Timeline
+                label="The hiring process"
+                caption="Timelines are usually two to three weeks once the first conversation happens."
+                phases={[
+                  {
+                    period: 'Step 1',
+                    title: 'A look at your work',
+                    text: 'Send a role, a link, or a short note about something you made and what you would change.',
+                  },
+                  {
+                    period: 'Step 2',
+                    title: 'A conversation',
+                    text: 'Thirty minutes on the work, the studio, and what you want next. No trick questions.',
+                  },
+                  {
+                    period: 'Step 3',
+                    title: 'A working session',
+                    text: 'A short exercise on a real kind of problem, reviewed together.',
+                  },
+                  {
+                    period: 'Step 4',
+                    title: 'An offer',
+                    text: 'Clear scope, clear number, and a start date that respects your notice period.',
+                  },
+                ]}
+              />
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
       <PageCta />
     </>
   )
@@ -782,6 +1127,47 @@ export function ContactPage() {
                 We use what you send only to reply. No lists, no resale.
               </p>
             </form>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-ink/10 py-20 md:py-28">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
+            <div>
+              <SectionLabel>After you send</SectionLabel>
+              <Reveal>
+                <H2 className="mt-5 max-w-md">What happens next.</H2>
+              </Reveal>
+              <Reveal delay={80}>
+                <p className="mt-5 max-w-md text-sm leading-relaxed text-muted md:text-base">
+                  No funnel, no sequence. A person reads what you send.
+                </p>
+              </Reveal>
+            </div>
+            <Reveal delay={120}>
+              <Timeline
+                label="Three steps"
+                caption="If we are not the right fit, we will say so and point you somewhere better."
+                phases={[
+                  {
+                    period: 'Within 2 business days',
+                    title: 'A reply from a person',
+                    text: 'We read it, ask one or two questions if we need to, and tell you whether we are the right fit.',
+                  },
+                  {
+                    period: 'First call',
+                    title: 'Thirty minutes',
+                    text: 'Your market, your team, and what you have tried. No deck.',
+                  },
+                  {
+                    period: 'After the call',
+                    title: 'A short proposal',
+                    text: 'Scope, timeline, and a number. Clear enough to say yes or no to.',
+                  },
+                ]}
+              />
+            </Reveal>
           </div>
         </Container>
       </section>

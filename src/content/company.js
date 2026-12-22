@@ -16,18 +16,22 @@ export const process = [
   {
     title: 'Discover',
     text: 'We learn your market, loan products, audience, and competitors so the strategy reflects how buyers, sellers, and borrowers actually decide.',
+    output: 'Market map',
   },
   {
     title: 'Define',
     text: 'We turn those insights into a focused position, clear channel priorities, and a campaign roadmap that fits your team and your review process.',
+    output: 'Position and plan',
   },
   {
     title: 'Deliver',
     text: 'Our strategists, designers, and marketing specialists build the campaigns, creative, and landing experiences with careful execution.',
+    output: 'Campaigns live',
   },
   {
     title: 'Develop',
     text: 'We measure lead quality and pipeline, not just clicks, and keep improving the work as rates, listings, and your market shift.',
+    output: 'Measured next step',
   },
 ]
 
@@ -44,6 +48,14 @@ export const values = [
     title: 'Accountability',
     text: 'We set clear expectations, share honest reporting, and take responsibility for the quality and impact of our work.',
   },
+  {
+    title: 'Clarity',
+    text: 'Plain language, visible tradeoffs, and no jargon to hide behind.',
+  },
+  {
+    title: 'Candor',
+    text: 'We say what the numbers show, including when the answer is to stop.',
+  },
 ]
 
 export const roles = [
@@ -56,6 +68,11 @@ export const roles = [
     title: 'Growth Marketing Manager',
     meta: 'Full-time · Remote (US)',
     text: 'Plan, run and measure paid and organic campaigns for property and lending clients, then turn the results into the next plan.',
+  },
+  {
+    title: 'Marketing Analyst',
+    meta: 'Full-time · Remote (US)',
+    text: 'Turn campaign data into decisions: clean reporting, honest attribution, and clear recommendations for clients.',
   },
 ]
 
@@ -84,6 +101,51 @@ export const faqs = [
     question: 'Do you work with in-house marketing teams?',
     answer:
       'Absolutely. We can work alongside your marketing, sales, and lending teams, with responsibilities agreed at the start.',
+  },
+  {
+    question: 'How long does an engagement take?',
+    answer:
+      'A focused project usually runs four to eight weeks. Ongoing marketing is reviewed monthly and planned quarterly.',
+  },
+  {
+    question: 'Do you work outside the United States?',
+    answer:
+      'We work remotely with teams anywhere, and we plan media around the markets you actually serve.',
+  },
+  {
+    question: 'Who owns the creative?',
+    answer:
+      'You do, once the engagement is paid. We keep the right to show the work in our portfolio unless you ask us not to.',
+  },
+  {
+    question: 'How do you handle data and privacy?',
+    answer:
+      'We collect only what a campaign needs, keep data in your accounts where possible, and follow the consent and retention rules that apply to your market.',
+  },
+  {
+    question: 'Can you work with our in-house designer or agency?',
+    answer:
+      'Yes. We can lead, support, or hand off, with responsibilities agreed at the start.',
+  },
+  {
+    question: 'What do you need from us to start?',
+    answer:
+      'A decision-maker, access to your existing accounts and data, and the review process we have to respect.',
+  },
+  {
+    question: 'Do you guarantee leads?',
+    answer:
+      'No. Anyone who guarantees a number is guessing or hiding the conditions. We agree on a target, measure honestly, and say what we would change.',
+  },
+  {
+    question: 'How is pricing structured?',
+    answer:
+      'Project, retainer, or a focused audit. Every engagement is scoped in writing with a clear number before work starts.',
+  },
+  {
+    question: 'What markets do you know best?',
+    answer:
+      'Real estate and mortgage, including brokerages, bank mortgage departments, loan officers and developers.',
   },
 ]
 

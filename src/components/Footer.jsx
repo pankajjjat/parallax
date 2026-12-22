@@ -59,8 +59,8 @@ export default function Footer() {
               </span>
             </a>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/60">
-              Parallax is a strategy-led marketing and brand growth studio helping businesses
-              connect clear thinking with creative execution.
+              Parallax is a strategy-led marketing and brand growth studio for real estate and
+              mortgage teams.
             </p>
           </div>
 
@@ -69,7 +69,8 @@ export default function Footer() {
           <div>
             <h2 className="text-sm font-medium text-cream">Contact</h2>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/60">
-              Email, phone, social profiles and our studio address will be published after launch.
+              Email, phone, social profiles and our studio address will be published after
+              launch. Until then, the contact form is the best way to reach us.
             </p>
             <a
               href="/contact/"

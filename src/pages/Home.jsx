@@ -4,6 +4,7 @@ import Marquee from '../components/Marquee.jsx'
 import ParallaxImage from '../components/ParallaxImage.jsx'
 import Photo from '../components/Photo.jsx'
 import { FoundersList, FaqSection } from '../components/Sections.jsx'
+import { ProcessDiagram } from '../components/Infographics.jsx'
 import {
   Container,
   SectionLabel,
@@ -12,7 +13,7 @@ import {
   ArrowUpRight,
   ArrowRight,
 } from '../components/Ui.jsx'
-import { images, marqueeItems, services, srcSet } from '../content/index.js'
+import { images, marqueeItems, services, process, srcSet } from '../content/index.js'
 
 function Hero() {
   return (
@@ -177,6 +178,30 @@ function Manifesto() {
   )
 }
 
+function Method() {
+  return (
+    <section aria-labelledby="method-title" className="py-16 md:py-24">
+      <Container>
+        <SectionLabel>How we work</SectionLabel>
+        <Reveal>
+          <H2 id="method-title" className="mt-5 max-w-3xl">
+            A practical four-step framework designed to replace guesswork with progress.
+          </H2>
+        </Reveal>
+        <Reveal delay={80}>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted text-pretty md:text-base">
+            Every engagement follows the same spine, whether it is one listing launch or a year of
+            borrower leads. The outputs change; the discipline does not.
+          </p>
+        </Reveal>
+        <Reveal delay={120} className="mt-10">
+          <ProcessDiagram steps={process} />
+        </Reveal>
+      </Container>
+    </section>
+  )
+}
+
 function Offers() {
   return (
     <section id="services" aria-labelledby="services-title" className="py-20 md:py-28">
@@ -292,13 +317,13 @@ function CtaBanner() {
           </Reveal>
           <Reveal delay={200}>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-cream/60">
-              Email, phone and social links are coming soon. Leave your email below and we&rsquo;ll
-              let you know when they&rsquo;re live.
+              Email, phone and social links go live at launch. The contact form reaches us now,
+              and we reply within two business days.
             </p>
           </Reveal>
           <Reveal delay={240}>
-            <ButtonLink href="#newsletter" className="mt-8">
-              Get Launch Updates <ArrowUpRight className="h-4 w-4" />
+            <ButtonLink href="/contact/" className="mt-8">
+              Start a Conversation <ArrowUpRight className="h-4 w-4" />
             </ButtonLink>
           </Reveal>
         </div>
@@ -390,6 +415,7 @@ export default function Home() {
       <Snapshot />
       <Approach />
       <Manifesto />
+      <Method />
       <Offers />
       <FaqSection />
       <CtaBanner />
