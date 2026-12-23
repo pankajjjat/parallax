@@ -204,6 +204,15 @@
   animation: intro-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Offscreen sections skip layout and paint until they scroll near the viewport.
+   Scoped to the home page, the only page measured safe: the hero and the pinned
+   manifesto are excluded because they are visible on load and read their own
+   geometry while scrolling. */
+#root[data-page='home'] main > section:not(#top):not(.manifesto) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* Pinned manifesto: words light up as the section scrolls */
 .manifesto-word {
   opacity: clamp(0.16, calc(var(--p, 1) * var(--n) - var(--i)), 1);

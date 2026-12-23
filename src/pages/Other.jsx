@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Container,
   SectionLabel,
@@ -1035,6 +1035,12 @@ export function ContactPage() {
     const role = new URLSearchParams(window.location.search).get('role')
     return role ? `I’m interested in the ${role} role.` : ''
   })
+
+  // Query variants share one prerendered document, so the title is set here.
+  useEffect(() => {
+    const role = new URLSearchParams(window.location.search).get('role')
+    if (role) document.title = `Contact - ${role} | PARALLAX`
+  }, [])
 
   function handleSubmit(event) {
     event.preventDefault()

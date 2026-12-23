@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://parallax.example/sitemap.xml
+Sitemap: https://parallax-one-eta.vercel.app/sitemap.xml

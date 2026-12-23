@@ -5,7 +5,7 @@ import { routes } from './routes.mjs'
 import { services, work, posts, images, faqs, srcSet } from '../src/content/index.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const ORIGIN = (process.env.SITE_ORIGIN ?? 'https://parallax.example').replace(/\/$/, '')
+const ORIGIN = (process.env.SITE_ORIGIN ?? 'https://parallax-one-eta.vercel.app').replace(/\/$/, '')
 const OG_IMAGE = `${ORIGIN}/og/parallax.png`
 const HERO_IMAGE = images.hero
 const BRAND_ALT =

@@ -48,7 +48,7 @@ Validates route and slug uniqueness, title and description lengths, image alt te
 
 ## Configuration
 
-- `SITE_ORIGIN` overrides the canonical origin (default `https://parallax.example`) for canonicals, Open Graph, JSON-LD, the sitemap and robots.txt. Set it before a production build.
+- `SITE_ORIGIN` overrides the canonical origin (default `https://parallax-one-eta.vercel.app`) for canonicals, Open Graph, JSON-LD, the sitemap, robots.txt and the RSS feed. Set it before a production build if the site moves to another domain.
 - Fonts are self-hosted in `public/fonts/` (Inter and Space Grotesk variable subsets), so no third-party font request is made.
 
 ## Notes
